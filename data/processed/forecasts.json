@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-10-24T08:43:29Z",
- "weather_through": "2026-10-21",
+ "generated_at": "2026-12-05T11:25:43Z",
+ "weather_through": "2026-12-01",
  "last_season_with_official_yield": 2024,
  "model": "online-selection",
  "model_by_lead": {
@@ -80,6 +80,26 @@
    "hi80": 3.332,
    "lo90": 1.671,
    "hi90": 3.449
+  },
+  {
+   "year": 2026,
+   "lead": "Nov",
+   "forecast_t_ha": 2.563,
+   "trend_t_ha": 2.56,
+   "lo80": 1.894,
+   "hi80": 3.231,
+   "lo90": 1.849,
+   "hi90": 3.277
+  },
+  {
+   "year": 2026,
+   "lead": "Oct",
+   "forecast_t_ha": 2.456,
+   "trend_t_ha": 2.56,
+   "lo80": 1.731,
+   "hi80": 3.181,
+   "lo90": 1.701,
+   "hi90": 3.211
   },
   {
    "year": 2026,
@@ -7457,6 +7477,2057 @@
   },
   {
    "district_slug": "angul",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 3.055,
+   "trend_t_ha": 3.046,
+   "anomaly_pct": 0.3,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.864,
+   "lo90": 1.269,
+   "hi80": 4.246,
+   "hi90": 4.842,
+   "season_rain_anomaly_pct": 21.1,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.062,
+     "effect_t_ha": 0.129
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 3.0,
+     "effect_t_ha": -0.073
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.43,
+     "effect_t_ha": -0.072
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.211,
+     "effect_t_ha": 0.069
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.048
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 19.0,
+     "effect_t_ha": -0.041
+    }
+   ]
+  },
+  {
+   "district_slug": "balangir",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.154,
+   "trend_t_ha": 2.21,
+   "anomaly_pct": -2.6,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.314,
+   "lo90": 0.894,
+   "hi80": 2.993,
+   "hi90": 3.413,
+   "season_rain_anomaly_pct": 10.6,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 282,
+     "max_wind_kt": 31,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 125,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.39,
+     "effect_t_ha": -0.043
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.106,
+     "effect_t_ha": 0.032
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.474,
+     "effect_t_ha": -0.027
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 2.0,
+     "effect_t_ha": -0.027
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 12.863,
+     "effect_t_ha": 0.022
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.005,
+     "effect_t_ha": 0.012
+    }
+   ]
+  },
+  {
+   "district_slug": "balasore",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.537,
+   "trend_t_ha": 2.65,
+   "anomaly_pct": -4.3,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.548,
+   "lo90": 1.054,
+   "hi80": 3.526,
+   "hi90": 4.021,
+   "season_rain_anomaly_pct": 39.6,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.536,
+     "effect_t_ha": -0.182
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.396,
+     "effect_t_ha": 0.067
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.034,
+     "effect_t_ha": 0.048
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 2.0,
+     "effect_t_ha": -0.03
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.028
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.111,
+     "effect_t_ha": -0.025
+    }
+   ]
+  },
+  {
+   "district_slug": "bargarh",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.269,
+   "trend_t_ha": 2.275,
+   "anomaly_pct": -0.3,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.385,
+   "lo90": 0.942,
+   "hi80": 3.154,
+   "hi90": 3.596,
+   "season_rain_anomaly_pct": 17.7,
+   "cyclones": [
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 180,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 3.0,
+     "effect_t_ha": -0.056
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.037,
+     "effect_t_ha": 0.044
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.177,
+     "effect_t_ha": 0.04
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 8.774,
+     "effect_t_ha": 0.026
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.387,
+     "effect_t_ha": -0.024
+    },
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 157.08,
+     "effect_t_ha": -0.013
+    }
+   ]
+  },
+  {
+   "district_slug": "bhadrak",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.109,
+   "trend_t_ha": 2.227,
+   "anomaly_pct": -5.3,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.287,
+   "lo90": 0.876,
+   "hi80": 2.93,
+   "hi90": 3.342,
+   "season_rain_anomaly_pct": 38.9,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.538,
+     "effect_t_ha": -0.152
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.389,
+     "effect_t_ha": 0.056
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 3.0,
+     "effect_t_ha": -0.048
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.028,
+     "effect_t_ha": 0.034
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.023
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.019,
+     "effect_t_ha": -0.016
+    }
+   ]
+  },
+  {
+   "district_slug": "boudh",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.942,
+   "trend_t_ha": 3.199,
+   "anomaly_pct": -8.1,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.795,
+   "lo90": 1.222,
+   "hi80": 4.088,
+   "hi90": 4.662,
+   "season_rain_anomaly_pct": 15.1,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 288,
+     "max_wind_kt": 31,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 225,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.519,
+     "effect_t_ha": -0.219
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 4.0,
+     "effect_t_ha": -0.1
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.151,
+     "effect_t_ha": 0.06
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.033,
+     "effect_t_ha": 0.054
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.173,
+     "effect_t_ha": -0.033
+    },
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 186.04,
+     "effect_t_ha": -0.027
+    }
+   ]
+  },
+  {
+   "district_slug": "cuttack",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.98,
+   "trend_t_ha": 3.024,
+   "anomaly_pct": -1.5,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.819,
+   "lo90": 1.237,
+   "hi80": 4.141,
+   "hi90": 4.723,
+   "season_rain_anomaly_pct": 17.2,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.569,
+     "effect_t_ha": -0.218
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.061,
+     "effect_t_ha": 0.121
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.172,
+     "effect_t_ha": 0.062
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.063,
+     "effect_t_ha": -0.025
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.024
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 1.0,
+     "effect_t_ha": 0.011
+    }
+   ]
+  },
+  {
+   "district_slug": "deogarh",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.444,
+   "trend_t_ha": 2.354,
+   "anomaly_pct": 3.9,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.492,
+   "lo90": 1.015,
+   "hi80": 3.397,
+   "hi90": 3.874,
+   "season_rain_anomaly_pct": 27.8,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.048,
+     "effect_t_ha": 0.064
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.278,
+     "effect_t_ha": 0.054
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.35,
+     "effect_t_ha": -0.035
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.034
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": -0.018,
+     "effect_t_ha": -0.01
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 1.0,
+     "effect_t_ha": 0.009
+    }
+   ]
+  },
+  {
+   "district_slug": "dhenkanal",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 3.394,
+   "trend_t_ha": 3.387,
+   "anomaly_pct": 0.2,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 2.071,
+   "lo90": 1.409,
+   "hi80": 4.717,
+   "hi90": 5.379,
+   "season_rain_anomaly_pct": 23.7,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.478,
+     "effect_t_ha": -0.157
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.053,
+     "effect_t_ha": 0.127
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.237,
+     "effect_t_ha": 0.073
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.042
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 18.0,
+     "effect_t_ha": -0.032
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.087,
+     "effect_t_ha": -0.03
+    }
+   ]
+  },
+  {
+   "district_slug": "gajapati",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 1.674,
+   "trend_t_ha": 2.045,
+   "anomaly_pct": -18.1,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.022,
+   "lo90": 0.695,
+   "hi80": 2.327,
+   "hi90": 2.654,
+   "season_rain_anomaly_pct": 17.3,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 129,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 239,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.816,
+     "effect_t_ha": -0.216
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 4.0,
+     "effect_t_ha": -0.061
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.801,
+     "effect_t_ha": -0.047
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": -0.034,
+     "effect_t_ha": -0.04
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.173,
+     "effect_t_ha": 0.026
+    },
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 256.04,
+     "effect_t_ha": -0.025
+    }
+   ]
+  },
+  {
+   "district_slug": "ganjam",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.188,
+   "trend_t_ha": 2.512,
+   "anomaly_pct": -12.9,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.335,
+   "lo90": 0.909,
+   "hi80": 3.041,
+   "hi90": 3.468,
+   "season_rain_anomaly_pct": 10.2,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 198,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 274,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.726,
+     "effect_t_ha": -0.257
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 3.0,
+     "effect_t_ha": -0.052
+    },
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 208.3,
+     "effect_t_ha": -0.03
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.102,
+     "effect_t_ha": 0.028
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.606,
+     "effect_t_ha": -0.025
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 12.754,
+     "effect_t_ha": 0.02
+    }
+   ]
+  },
+  {
+   "district_slug": "jagatsinghpur",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.442,
+   "trend_t_ha": 2.555,
+   "anomaly_pct": -4.4,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.49,
+   "lo90": 1.014,
+   "hi80": 3.394,
+   "hi90": 3.87,
+   "season_rain_anomaly_pct": 32.1,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.582,
+     "effect_t_ha": -0.182
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.046,
+     "effect_t_ha": 0.061
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.321,
+     "effect_t_ha": 0.054
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 2.0,
+     "effect_t_ha": -0.029
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.027
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.082,
+     "effect_t_ha": -0.024
+    }
+   ]
+  },
+  {
+   "district_slug": "jajpur",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.032,
+   "trend_t_ha": 1.978,
+   "anomaly_pct": 2.8,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.24,
+   "lo90": 0.844,
+   "hi80": 2.825,
+   "hi90": 3.221,
+   "season_rain_anomaly_pct": 31.3,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.451,
+     "effect_t_ha": -0.062
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.052,
+     "effect_t_ha": 0.055
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.313,
+     "effect_t_ha": 0.047
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 0.0,
+     "effect_t_ha": 0.024
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.019
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.071,
+     "effect_t_ha": -0.017
+    }
+   ]
+  },
+  {
+   "district_slug": "jharsuguda",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.103,
+   "trend_t_ha": 1.942,
+   "anomaly_pct": 8.3,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.283,
+   "lo90": 0.873,
+   "hi80": 2.923,
+   "hi90": 3.333,
+   "season_rain_anomaly_pct": 17.7,
+   "cyclones": [
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 270,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.058,
+     "effect_t_ha": 0.078
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.177,
+     "effect_t_ha": 0.04
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.09,
+     "effect_t_ha": 0.031
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 2.174,
+     "effect_t_ha": 0.027
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 2.0,
+     "effect_t_ha": -0.023
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": -0.09,
+     "effect_t_ha": 0.017
+    }
+   ]
+  },
+  {
+   "district_slug": "kalahandi",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.541,
+   "trend_t_ha": 2.787,
+   "anomaly_pct": -8.8,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.551,
+   "lo90": 1.055,
+   "hi80": 3.531,
+   "hi90": 4.026,
+   "season_rain_anomaly_pct": 4.0,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 206,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 109,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.49,
+     "effect_t_ha": -0.125
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 3.0,
+     "effect_t_ha": -0.067
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.522,
+     "effect_t_ha": -0.05
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.04,
+     "effect_t_ha": 0.035
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": -0.028,
+     "effect_t_ha": -0.031
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 14.04,
+     "effect_t_ha": 0.025
+    }
+   ]
+  },
+  {
+   "district_slug": "kandhamal",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 1.709,
+   "trend_t_ha": 1.896,
+   "anomaly_pct": -9.9,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.043,
+   "lo90": 0.71,
+   "hi80": 2.375,
+   "hi90": 2.708,
+   "season_rain_anomaly_pct": 3.9,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 228,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 203,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.568,
+     "effect_t_ha": -0.136
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 3.0,
+     "effect_t_ha": -0.042
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.039,
+     "effect_t_ha": 0.022
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.408,
+     "effect_t_ha": -0.017
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 7.352,
+     "effect_t_ha": 0.016
+    },
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 153.35,
+     "effect_t_ha": -0.014
+    }
+   ]
+  },
+  {
+   "district_slug": "kendrapara",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 1.901,
+   "trend_t_ha": 2.035,
+   "anomaly_pct": -6.6,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.16,
+   "lo90": 0.79,
+   "hi80": 2.642,
+   "hi90": 3.013,
+   "season_rain_anomaly_pct": 40.0,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.556,
+     "effect_t_ha": -0.141
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.4,
+     "effect_t_ha": 0.055
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 3.0,
+     "effect_t_ha": -0.042
+    },
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 208.16,
+     "effect_t_ha": -0.02
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.017
+    },
+    {
+     "feature": "coastal",
+     "label": "Coastal district",
+     "unit": "flag",
+     "value": 1.0,
+     "effect_t_ha": 0.013
+    }
+   ]
+  },
+  {
+   "district_slug": "keonjhar",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.983,
+   "trend_t_ha": 2.945,
+   "anomaly_pct": 1.3,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.821,
+   "lo90": 1.239,
+   "hi80": 4.146,
+   "hi90": 4.728,
+   "season_rain_anomaly_pct": 35.1,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.351,
+     "effect_t_ha": 0.077
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.038,
+     "effect_t_ha": 0.067
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.407,
+     "effect_t_ha": -0.051
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.042
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 2.0,
+     "effect_t_ha": -0.036
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.167,
+     "effect_t_ha": -0.034
+    }
+   ]
+  },
+  {
+   "district_slug": "khordha",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.474,
+   "trend_t_ha": 2.615,
+   "anomaly_pct": -5.4,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.51,
+   "lo90": 1.027,
+   "hi80": 3.438,
+   "hi90": 3.921,
+   "season_rain_anomaly_pct": 22.0,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-23",
+     "closest_km": 273,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.639,
+     "effect_t_ha": -0.201
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.061,
+     "effect_t_ha": 0.093
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.22,
+     "effect_t_ha": 0.041
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 2.0,
+     "effect_t_ha": -0.031
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.208,
+     "effect_t_ha": -0.029
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 3.545,
+     "effect_t_ha": 0.024
+    }
+   ]
+  },
+  {
+   "district_slug": "koraput",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.677,
+   "trend_t_ha": 2.98,
+   "anomaly_pct": -10.2,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.634,
+   "lo90": 1.112,
+   "hi80": 3.721,
+   "hi90": 4.243,
+   "season_rain_anomaly_pct": 17.8,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 130,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 157,
+     "max_wind_kt": 105,
+     "sid": "2026299N16089"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.49,
+     "effect_t_ha": -0.138
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 4.0,
+     "effect_t_ha": -0.093
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.696,
+     "effect_t_ha": -0.067
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.178,
+     "effect_t_ha": 0.038
+    },
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 314.07,
+     "effect_t_ha": -0.032
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 17.421,
+     "effect_t_ha": 0.019
+    }
+   ]
+  },
+  {
+   "district_slug": "malkangiri",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.103,
+   "trend_t_ha": 2.426,
+   "anomaly_pct": -13.3,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.284,
+   "lo90": 0.873,
+   "hi80": 2.923,
+   "hi90": 3.333,
+   "season_rain_anomaly_pct": 16.7,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 185,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-28",
+     "closest_km": 141,
+     "max_wind_kt": 105,
+     "sid": "2026299N16089"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.735,
+     "effect_t_ha": -0.238
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.734,
+     "effect_t_ha": -0.049
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.167,
+     "effect_t_ha": 0.034
+    },
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 301.03,
+     "effect_t_ha": -0.031
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 2.0,
+     "effect_t_ha": -0.027
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 13.0,
+     "effect_t_ha": 0.021
+    }
+   ]
+  },
+  {
+   "district_slug": "mayurbhanj",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.578,
+   "trend_t_ha": 2.559,
+   "anomaly_pct": 0.7,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.573,
+   "lo90": 1.07,
+   "hi80": 3.582,
+   "hi90": 4.085,
+   "season_rain_anomaly_pct": 44.0,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.44,
+     "effect_t_ha": 0.08
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 3.0,
+     "effect_t_ha": -0.061
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.038,
+     "effect_t_ha": 0.059
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.412,
+     "effect_t_ha": -0.046
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.036
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.308,
+     "effect_t_ha": -0.027
+    }
+   ]
+  },
+  {
+   "district_slug": "nabarangpur",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.666,
+   "trend_t_ha": 2.931,
+   "anomaly_pct": -9.0,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.627,
+   "lo90": 1.107,
+   "hi80": 3.706,
+   "hi90": 4.226,
+   "season_rain_anomaly_pct": 17.9,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 219,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 63,
+     "max_wind_kt": 34,
+     "sid": "2026299N16089"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 4.0,
+     "effect_t_ha": -0.095
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.748,
+     "effect_t_ha": -0.072
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.416,
+     "effect_t_ha": -0.07
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.179,
+     "effect_t_ha": 0.041
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 19.0,
+     "effect_t_ha": -0.039
+    },
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 268.34,
+     "effect_t_ha": -0.029
+    }
+   ]
+  },
+  {
+   "district_slug": "nayagarh",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.259,
+   "trend_t_ha": 2.439,
+   "anomaly_pct": -7.4,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.379,
+   "lo90": 0.938,
+   "hi80": 3.139,
+   "hi90": 3.58,
+   "season_rain_anomaly_pct": 14.1,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-23",
+     "closest_km": 272,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.667,
+     "effect_t_ha": -0.201
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.141,
+     "effect_t_ha": 0.045
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.035,
+     "effect_t_ha": 0.041
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 2.0,
+     "effect_t_ha": -0.027
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.306,
+     "effect_t_ha": -0.021
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 3.698,
+     "effect_t_ha": 0.021
+    }
+   ]
+  },
+  {
+   "district_slug": "nuapada",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.164,
+   "trend_t_ha": 2.288,
+   "anomaly_pct": -5.4,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.321,
+   "lo90": 0.899,
+   "hi80": 3.008,
+   "hi90": 3.43,
+   "season_rain_anomaly_pct": 18.0,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 288,
+     "max_wind_kt": 31,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 64,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 4.0,
+     "effect_t_ha": -0.075
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.723,
+     "effect_t_ha": -0.062
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.18,
+     "effect_t_ha": 0.032
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.028,
+     "effect_t_ha": 0.029
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 17.276,
+     "effect_t_ha": 0.016
+    },
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 196.69,
+     "effect_t_ha": -0.015
+    }
+   ]
+  },
+  {
+   "district_slug": "puri",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.246,
+   "trend_t_ha": 2.36,
+   "anomaly_pct": -4.8,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.371,
+   "lo90": 0.933,
+   "hi80": 3.121,
+   "hi90": 3.559,
+   "season_rain_anomaly_pct": 22.0,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-23",
+     "closest_km": 260,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.639,
+     "effect_t_ha": -0.178
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.061,
+     "effect_t_ha": 0.082
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.22,
+     "effect_t_ha": 0.037
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 2.0,
+     "effect_t_ha": -0.028
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.208,
+     "effect_t_ha": -0.027
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 5.346,
+     "effect_t_ha": 0.02
+    }
+   ]
+  },
+  {
+   "district_slug": "rayagada",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.624,
+   "trend_t_ha": 3.084,
+   "anomaly_pct": -14.9,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.601,
+   "lo90": 1.089,
+   "hi80": 3.646,
+   "hi90": 4.158,
+   "season_rain_anomaly_pct": 1.8,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 142,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 169,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.745,
+     "effect_t_ha": -0.312
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": -0.055,
+     "effect_t_ha": -0.084
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.522,
+     "effect_t_ha": -0.053
+    },
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 190.19,
+     "effect_t_ha": -0.037
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 2.0,
+     "effect_t_ha": -0.033
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 10.0,
+     "effect_t_ha": 0.03
+    }
+   ]
+  },
+  {
+   "district_slug": "sambalpur",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.504,
+   "trend_t_ha": 2.371,
+   "anomaly_pct": 5.6,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.528,
+   "lo90": 1.04,
+   "hi80": 3.48,
+   "hi90": 3.968,
+   "season_rain_anomaly_pct": 24.5,
+   "cyclones": [
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 272,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.053,
+     "effect_t_ha": 0.093
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.245,
+     "effect_t_ha": 0.052
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 2.076,
+     "effect_t_ha": 0.034
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 2.0,
+     "effect_t_ha": -0.03
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": -0.092,
+     "effect_t_ha": 0.023
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.257,
+     "effect_t_ha": -0.021
+    }
+   ]
+  },
+  {
+   "district_slug": "subarnapur",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 3.263,
+   "trend_t_ha": 3.436,
+   "anomaly_pct": -5.0,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.991,
+   "lo90": 1.355,
+   "hi80": 4.535,
+   "hi90": 5.171,
+   "season_rain_anomaly_pct": 18.8,
+   "cyclones": [
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 202,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 4.0,
+     "effect_t_ha": -0.112
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.363,
+     "effect_t_ha": -0.066
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.188,
+     "effect_t_ha": 0.054
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 19.0,
+     "effect_t_ha": -0.052
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.031,
+     "effect_t_ha": 0.05
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 7.179,
+     "effect_t_ha": 0.04
+    }
+   ]
+  },
+  {
+   "district_slug": "sundargarh",
+   "year": 2026,
+   "lead": "Oct",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-10-31",
+   "forecast_t_ha": 2.15,
+   "trend_t_ha": 1.986,
+   "anomaly_pct": 8.3,
+   "baseline_anomaly_pct": -0.7,
+   "lo80": 1.312,
+   "lo90": 0.893,
+   "hi80": 2.988,
+   "hi90": 3.408,
+   "season_rain_anomaly_pct": 21.1,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.048,
+     "effect_t_ha": 0.058
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.211,
+     "effect_t_ha": 0.047
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.033
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": -0.163,
+     "effect_t_ha": 0.031
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.164,
+     "effect_t_ha": 0.008
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 1.0,
+     "effect_t_ha": 0.007
+    }
+   ]
+  },
+  {
+   "district_slug": "angul",
    "year": 2025,
    "lead": "Nov",
    "model": "ensemble|compact|w=all",
@@ -10159,6 +12230,2170 @@
      "unit": "mm",
      "value": 128.22,
      "effect_t_ha": 0.011
+    }
+   ]
+  },
+  {
+   "district_slug": "angul",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 3.227,
+   "trend_t_ha": 3.046,
+   "anomaly_pct": 5.9,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.9,
+   "lo90": 1.415,
+   "hi80": 4.554,
+   "hi90": 5.039,
+   "season_rain_anomaly_pct": 21.1,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.116
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.157,
+     "effect_t_ha": 0.099
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.041,
+     "effect_t_ha": 0.092
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 3.0,
+     "effect_t_ha": -0.049
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.359,
+     "effect_t_ha": -0.048
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 19.0,
+     "effect_t_ha": 0.014
+    }
+   ]
+  },
+  {
+   "district_slug": "balangir",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.242,
+   "trend_t_ha": 2.21,
+   "anomaly_pct": 1.4,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.32,
+   "lo90": 0.983,
+   "hi80": 3.164,
+   "hi90": 3.501,
+   "season_rain_anomaly_pct": 12.2,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 282,
+     "max_wind_kt": 31,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 125,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    },
+    {
+     "name": "Akvan",
+     "date": "2026-11-20",
+     "closest_km": 259,
+     "max_wind_kt": 26,
+     "sid": "2026321N11087"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.355,
+     "effect_t_ha": 0.049
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.122,
+     "effect_t_ha": 0.024
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 12.863,
+     "effect_t_ha": 0.022
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.203,
+     "effect_t_ha": -0.021
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 15.0,
+     "effect_t_ha": 0.017
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 2.0,
+     "effect_t_ha": -0.015
+    }
+   ]
+  },
+  {
+   "district_slug": "balasore",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.797,
+   "trend_t_ha": 2.65,
+   "anomaly_pct": 5.6,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.647,
+   "lo90": 1.226,
+   "hi80": 3.947,
+   "hi90": 4.368,
+   "season_rain_anomaly_pct": 38.6,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.111
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.038,
+     "effect_t_ha": 0.101
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.453,
+     "effect_t_ha": -0.064
+    },
+    {
+     "feature": "coastal",
+     "label": "Coastal district",
+     "unit": "flag",
+     "value": 1.0,
+     "effect_t_ha": 0.041
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.386,
+     "effect_t_ha": -0.023
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 15.0,
+     "effect_t_ha": 0.017
+    }
+   ]
+  },
+  {
+   "district_slug": "bargarh",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.313,
+   "trend_t_ha": 2.275,
+   "anomaly_pct": 1.6,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.362,
+   "lo90": 1.014,
+   "hi80": 3.264,
+   "hi90": 3.612,
+   "season_rain_anomaly_pct": 19.3,
+   "cyclones": [
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 180,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 3.0,
+     "effect_t_ha": -0.039
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.028,
+     "effect_t_ha": 0.036
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.601,
+     "effect_t_ha": 0.036
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 8.774,
+     "effect_t_ha": 0.032
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 16.0,
+     "effect_t_ha": 0.024
+    },
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 157.08,
+     "effect_t_ha": -0.009
+    }
+   ]
+  },
+  {
+   "district_slug": "bhadrak",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.235,
+   "trend_t_ha": 2.227,
+   "anomaly_pct": 0.4,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.316,
+   "lo90": 0.98,
+   "hi80": 3.154,
+   "hi90": 3.491,
+   "season_rain_anomaly_pct": 38.3,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.514,
+     "effect_t_ha": -0.107
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.09
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.072,
+     "effect_t_ha": 0.077
+    },
+    {
+     "feature": "coastal",
+     "label": "Coastal district",
+     "unit": "flag",
+     "value": 1.0,
+     "effect_t_ha": 0.035
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 3.0,
+     "effect_t_ha": -0.034
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.383,
+     "effect_t_ha": -0.02
+    }
+   ]
+  },
+  {
+   "district_slug": "boudh",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 3.007,
+   "trend_t_ha": 3.199,
+   "anomaly_pct": -6.0,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.77,
+   "lo90": 1.318,
+   "hi80": 4.243,
+   "hi90": 4.695,
+   "season_rain_anomaly_pct": 15.6,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 288,
+     "max_wind_kt": 31,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 225,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    },
+    {
+     "name": "Akvan",
+     "date": "2026-11-20",
+     "closest_km": 251,
+     "max_wind_kt": 26,
+     "sid": "2026321N11087"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.545,
+     "effect_t_ha": -0.194
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 4.0,
+     "effect_t_ha": -0.079
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 5.505,
+     "effect_t_ha": 0.061
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.324,
+     "effect_t_ha": 0.06
+    },
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 186.04,
+     "effect_t_ha": -0.052
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 15.0,
+     "effect_t_ha": 0.027
+    }
+   ]
+  },
+  {
+   "district_slug": "cuttack",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 3.091,
+   "trend_t_ha": 3.024,
+   "anomaly_pct": 2.2,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.82,
+   "lo90": 1.355,
+   "hi80": 4.361,
+   "hi90": 4.826,
+   "season_rain_anomaly_pct": 17.1,
+   "cyclones": [
+    {
+     "name": "Akvan",
+     "date": "2026-11-20",
+     "closest_km": 290,
+     "max_wind_kt": 26,
+     "sid": "2026321N11087"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.541,
+     "effect_t_ha": -0.203
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.871,
+     "effect_t_ha": 0.124
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.042,
+     "effect_t_ha": 0.093
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.028,
+     "effect_t_ha": 0.05
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 15.0,
+     "effect_t_ha": 0.017
+    },
+    {
+     "feature": "cyclone_wind_kt",
+     "label": "Cyclone wind within 150 km",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": -0.016
+    }
+   ]
+  },
+  {
+   "district_slug": "deogarh",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.541,
+   "trend_t_ha": 2.354,
+   "anomaly_pct": 8.0,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.496,
+   "lo90": 1.114,
+   "hi80": 3.586,
+   "hi90": 3.968,
+   "season_rain_anomaly_pct": 27.9,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.094
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.231,
+     "effect_t_ha": 0.072
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.041,
+     "effect_t_ha": 0.068
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.222,
+     "effect_t_ha": -0.026
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 15.0,
+     "effect_t_ha": 0.018
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.279,
+     "effect_t_ha": -0.012
+    }
+   ]
+  },
+  {
+   "district_slug": "dhenkanal",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 3.667,
+   "trend_t_ha": 3.387,
+   "anomaly_pct": 8.3,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 2.159,
+   "lo90": 1.608,
+   "hi80": 5.175,
+   "hi90": 5.727,
+   "season_rain_anomaly_pct": 23.3,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.056,
+     "effect_t_ha": 0.13
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.124
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.032,
+     "effect_t_ha": 0.101
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.409,
+     "effect_t_ha": -0.058
+    },
+    {
+     "feature": "cyclone_wind_kt",
+     "label": "Cyclone wind within 150 km",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": -0.017
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 1.0,
+     "effect_t_ha": 0.013
+    }
+   ]
+  },
+  {
+   "district_slug": "gajapati",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 1.775,
+   "trend_t_ha": 2.045,
+   "anomaly_pct": -13.2,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.045,
+   "lo90": 0.778,
+   "hi80": 2.505,
+   "hi90": 2.772,
+   "season_rain_anomaly_pct": 16.9,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 129,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 239,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    },
+    {
+     "name": "Akvan",
+     "date": "2026-11-20",
+     "closest_km": 88,
+     "max_wind_kt": 28,
+     "sid": "2026321N11087"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.706,
+     "effect_t_ha": -0.157
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": -0.029,
+     "effect_t_ha": -0.056
+    },
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 256.04,
+     "effect_t_ha": -0.05
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 4.0,
+     "effect_t_ha": -0.049
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.468,
+     "effect_t_ha": 0.031
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 19.33,
+     "effect_t_ha": 0.014
+    }
+   ]
+  },
+  {
+   "district_slug": "ganjam",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.351,
+   "trend_t_ha": 2.512,
+   "anomaly_pct": -6.4,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.384,
+   "lo90": 1.031,
+   "hi80": 3.317,
+   "hi90": 3.671,
+   "season_rain_anomaly_pct": 11.1,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 198,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 274,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    },
+    {
+     "name": "Akvan",
+     "date": "2026-11-20",
+     "closest_km": 154,
+     "max_wind_kt": 26,
+     "sid": "2026321N11087"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.653,
+     "effect_t_ha": -0.163
+    },
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 208.3,
+     "effect_t_ha": -0.058
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.435,
+     "effect_t_ha": 0.043
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 3.0,
+     "effect_t_ha": -0.038
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": -0.016,
+     "effect_t_ha": -0.037
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 14.0,
+     "effect_t_ha": 0.037
+    }
+   ]
+  },
+  {
+   "district_slug": "jagatsinghpur",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.552,
+   "trend_t_ha": 2.555,
+   "anomaly_pct": -0.1,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.503,
+   "lo90": 1.119,
+   "hi80": 3.601,
+   "hi90": 3.985,
+   "season_rain_anomaly_pct": 34.6,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.622,
+     "effect_t_ha": -0.17
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.101
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.347,
+     "effect_t_ha": 0.061
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 14.0,
+     "effect_t_ha": 0.038
+    },
+    {
+     "feature": "coastal",
+     "label": "Coastal district",
+     "unit": "flag",
+     "value": 1.0,
+     "effect_t_ha": 0.035
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.346,
+     "effect_t_ha": -0.024
+    }
+   ]
+  },
+  {
+   "district_slug": "jajpur",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.099,
+   "trend_t_ha": 1.978,
+   "anomaly_pct": 6.2,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.236,
+   "lo90": 0.92,
+   "hi80": 2.963,
+   "hi90": 3.279,
+   "season_rain_anomaly_pct": 30.5,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.075
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": -0.012,
+     "effect_t_ha": 0.071
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.396,
+     "effect_t_ha": -0.034
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 0.0,
+     "effect_t_ha": 0.015
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.017,
+     "effect_t_ha": 0.014
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 15.0,
+     "effect_t_ha": 0.011
+    }
+   ]
+  },
+  {
+   "district_slug": "jharsuguda",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.101,
+   "trend_t_ha": 1.942,
+   "anomaly_pct": 8.2,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.237,
+   "lo90": 0.921,
+   "hi80": 2.965,
+   "hi90": 3.281,
+   "season_rain_anomaly_pct": 19.1,
+   "cyclones": [
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 270,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.039,
+     "effect_t_ha": 0.057
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 2.174,
+     "effect_t_ha": 0.056
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.601,
+     "effect_t_ha": 0.037
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.004,
+     "effect_t_ha": 0.027
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 20.0,
+     "effect_t_ha": 0.017
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 2.0,
+     "effect_t_ha": -0.013
+    }
+   ]
+  },
+  {
+   "district_slug": "kalahandi",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.708,
+   "trend_t_ha": 2.787,
+   "anomaly_pct": -2.9,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.594,
+   "lo90": 1.187,
+   "hi80": 3.821,
+   "hi90": 4.228,
+   "season_rain_anomaly_pct": 5.7,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 206,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 109,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    },
+    {
+     "name": "Akvan",
+     "date": "2026-11-20",
+     "closest_km": 188,
+     "max_wind_kt": 26,
+     "sid": "2026321N11087"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": -0.029,
+     "effect_t_ha": -0.077
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.096,
+     "effect_t_ha": 0.075
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 3.0,
+     "effect_t_ha": -0.047
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.298,
+     "effect_t_ha": -0.036
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 14.04,
+     "effect_t_ha": 0.025
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 15.0,
+     "effect_t_ha": 0.018
+    }
+   ]
+  },
+  {
+   "district_slug": "kandhamal",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 1.766,
+   "trend_t_ha": 1.896,
+   "anomaly_pct": -6.8,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.04,
+   "lo90": 0.774,
+   "hi80": 2.493,
+   "hi90": 2.758,
+   "season_rain_anomaly_pct": 4.6,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 228,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 203,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    },
+    {
+     "name": "Akvan",
+     "date": "2026-11-20",
+     "closest_km": 192,
+     "max_wind_kt": 26,
+     "sid": "2026321N11087"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.547,
+     "effect_t_ha": -0.119
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": -0.029,
+     "effect_t_ha": -0.05
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.223,
+     "effect_t_ha": 0.041
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 3.0,
+     "effect_t_ha": -0.03
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 14.0,
+     "effect_t_ha": 0.027
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 9.174,
+     "effect_t_ha": 0.027
+    }
+   ]
+  },
+  {
+   "district_slug": "kendrapara",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 1.935,
+   "trend_t_ha": 2.035,
+   "anomaly_pct": -4.9,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.14,
+   "lo90": 0.848,
+   "hi80": 2.731,
+   "hi90": 3.022,
+   "season_rain_anomaly_pct": 40.6,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.581,
+     "effect_t_ha": -0.13
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.081
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.151,
+     "effect_t_ha": 0.053
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": -0.024,
+     "effect_t_ha": -0.046
+    },
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 208.16,
+     "effect_t_ha": -0.039
+    },
+    {
+     "feature": "coastal",
+     "label": "Coastal district",
+     "unit": "flag",
+     "value": 1.0,
+     "effect_t_ha": 0.03
+    }
+   ]
+  },
+  {
+   "district_slug": "keonjhar",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 3.138,
+   "trend_t_ha": 2.945,
+   "anomaly_pct": 6.6,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.848,
+   "lo90": 1.376,
+   "hi80": 4.429,
+   "hi90": 4.901,
+   "season_rain_anomaly_pct": 34.9,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.118
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.222,
+     "effect_t_ha": 0.091
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.038,
+     "effect_t_ha": 0.085
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.274,
+     "effect_t_ha": -0.037
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 15.0,
+     "effect_t_ha": 0.021
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.349,
+     "effect_t_ha": -0.021
+    }
+   ]
+  },
+  {
+   "district_slug": "khordha",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.553,
+   "trend_t_ha": 2.615,
+   "anomaly_pct": -2.4,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.503,
+   "lo90": 1.119,
+   "hi80": 3.602,
+   "hi90": 3.986,
+   "season_rain_anomaly_pct": 24.0,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-23",
+     "closest_km": 273,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Akvan",
+     "date": "2026-11-20",
+     "closest_km": 247,
+     "max_wind_kt": 26,
+     "sid": "2026321N11087"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.561,
+     "effect_t_ha": -0.168
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 4.499,
+     "effect_t_ha": 0.063
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.364,
+     "effect_t_ha": 0.057
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.03,
+     "effect_t_ha": 0.046
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 2.0,
+     "effect_t_ha": -0.016
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 19.0,
+     "effect_t_ha": 0.013
+    }
+   ]
+  },
+  {
+   "district_slug": "koraput",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.785,
+   "trend_t_ha": 2.98,
+   "anomaly_pct": -6.5,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.64,
+   "lo90": 1.221,
+   "hi80": 3.93,
+   "hi90": 4.349,
+   "season_rain_anomaly_pct": 17.8,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 130,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 157,
+     "max_wind_kt": 105,
+     "sid": "2026299N16089"
+    },
+    {
+     "name": "Akvan",
+     "date": "2026-11-20",
+     "closest_km": 142,
+     "max_wind_kt": 26,
+     "sid": "2026321N11087"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 314.07,
+     "effect_t_ha": -0.097
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": -0.224,
+     "effect_t_ha": 0.079
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 4.0,
+     "effect_t_ha": -0.074
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.364,
+     "effect_t_ha": -0.06
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": -0.008,
+     "effect_t_ha": -0.04
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 17.421,
+     "effect_t_ha": 0.024
+    }
+   ]
+  },
+  {
+   "district_slug": "malkangiri",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.184,
+   "trend_t_ha": 2.426,
+   "anomaly_pct": -10.0,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.286,
+   "lo90": 0.958,
+   "hi80": 3.083,
+   "hi90": 3.411,
+   "season_rain_anomaly_pct": 16.6,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 185,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-28",
+     "closest_km": 141,
+     "max_wind_kt": 105,
+     "sid": "2026299N16089"
+    },
+    {
+     "name": "Akvan",
+     "date": "2026-11-20",
+     "closest_km": 216,
+     "max_wind_kt": 26,
+     "sid": "2026321N11087"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.469,
+     "effect_t_ha": -0.084
+    },
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 301.03,
+     "effect_t_ha": -0.074
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": -0.029,
+     "effect_t_ha": -0.071
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": -0.13,
+     "effect_t_ha": 0.06
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 29.654,
+     "effect_t_ha": -0.024
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 2.0,
+     "effect_t_ha": -0.016
+    }
+   ]
+  },
+  {
+   "district_slug": "mayurbhanj",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.619,
+   "trend_t_ha": 2.559,
+   "anomaly_pct": 2.3,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.542,
+   "lo90": 1.148,
+   "hi80": 3.696,
+   "hi90": 4.09,
+   "season_rain_anomaly_pct": 44.2,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.099
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.485,
+     "effect_t_ha": -0.084
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.034,
+     "effect_t_ha": 0.068
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.28,
+     "effect_t_ha": 0.064
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 3.0,
+     "effect_t_ha": -0.042
+    },
+    {
+     "feature": "prcp_anom_season",
+     "label": "Season rainfall so far vs normal",
+     "unit": "pct",
+     "value": 0.442,
+     "effect_t_ha": -0.028
+    }
+   ]
+  },
+  {
+   "district_slug": "nabarangpur",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.791,
+   "trend_t_ha": 2.931,
+   "anomaly_pct": -4.8,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.643,
+   "lo90": 1.223,
+   "hi80": 3.938,
+   "hi90": 4.358,
+   "season_rain_anomaly_pct": 19.4,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 219,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 63,
+     "max_wind_kt": 34,
+     "sid": "2026299N16089"
+    },
+    {
+     "name": "Akvan",
+     "date": "2026-11-20",
+     "closest_km": 219,
+     "max_wind_kt": 26,
+     "sid": "2026321N11087"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 268.34,
+     "effect_t_ha": -0.09
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": -0.068,
+     "effect_t_ha": 0.08
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 4.0,
+     "effect_t_ha": -0.073
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.175,
+     "effect_t_ha": -0.034
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 17.4,
+     "effect_t_ha": 0.023
+    },
+    {
+     "feature": "kbk",
+     "label": "KBK (drought-prone) district",
+     "unit": "flag",
+     "value": 1.0,
+     "effect_t_ha": -0.015
+    }
+   ]
+  },
+  {
+   "district_slug": "nayagarh",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.481,
+   "trend_t_ha": 2.439,
+   "anomaly_pct": 1.7,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.461,
+   "lo90": 1.088,
+   "hi80": 3.502,
+   "hi90": 3.875,
+   "season_rain_anomaly_pct": 16.5,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-23",
+     "closest_km": 272,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Akvan",
+     "date": "2026-11-20",
+     "closest_km": 228,
+     "max_wind_kt": 26,
+     "sid": "2026321N11087"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.477,
+     "effect_t_ha": -0.077
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.444,
+     "effect_t_ha": 0.054
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 6.148,
+     "effect_t_ha": 0.044
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 14.0,
+     "effect_t_ha": 0.04
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.023,
+     "effect_t_ha": 0.033
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 2.0,
+     "effect_t_ha": -0.016
+    }
+   ]
+  },
+  {
+   "district_slug": "nuapada",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.231,
+   "trend_t_ha": 2.288,
+   "anomaly_pct": -2.5,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.314,
+   "lo90": 0.978,
+   "hi80": 3.149,
+   "hi90": 3.485,
+   "season_rain_anomaly_pct": 18.9,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 288,
+     "max_wind_kt": 31,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 64,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    },
+    {
+     "name": "Akvan",
+     "date": "2026-11-20",
+     "closest_km": 274,
+     "max_wind_kt": 26,
+     "sid": "2026321N11087"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 4.0,
+     "effect_t_ha": -0.06
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.235,
+     "effect_t_ha": 0.05
+    },
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 196.69,
+     "effect_t_ha": -0.048
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.02,
+     "effect_t_ha": 0.021
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 17.276,
+     "effect_t_ha": 0.017
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.135,
+     "effect_t_ha": -0.012
+    }
+   ]
+  },
+  {
+   "district_slug": "puri",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.324,
+   "trend_t_ha": 2.36,
+   "anomaly_pct": -1.5,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.369,
+   "lo90": 1.019,
+   "hi80": 3.28,
+   "hi90": 3.63,
+   "season_rain_anomaly_pct": 24.0,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-23",
+     "closest_km": 260,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Akvan",
+     "date": "2026-11-20",
+     "closest_km": 244,
+     "max_wind_kt": 26,
+     "sid": "2026321N11087"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.561,
+     "effect_t_ha": -0.15
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 5.346,
+     "effect_t_ha": 0.049
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.364,
+     "effect_t_ha": 0.044
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.03,
+     "effect_t_ha": 0.04
+    },
+    {
+     "feature": "coastal",
+     "label": "Coastal district",
+     "unit": "flag",
+     "value": 1.0,
+     "effect_t_ha": 0.032
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 2.0,
+     "effect_t_ha": -0.015
+    }
+   ]
+  },
+  {
+   "district_slug": "rayagada",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.761,
+   "trend_t_ha": 3.084,
+   "anomaly_pct": -10.5,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.626,
+   "lo90": 1.21,
+   "hi80": 3.896,
+   "hi90": 4.311,
+   "season_rain_anomaly_pct": 2.1,
+   "cyclones": [
+    {
+     "name": "Unnamed depression",
+     "date": "2026-09-24",
+     "closest_km": 142,
+     "max_wind_kt": 40,
+     "sid": "2026266N18085"
+    },
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 169,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    },
+    {
+     "name": "Akvan",
+     "date": "2026-11-20",
+     "closest_km": 119,
+     "max_wind_kt": 26,
+     "sid": "2026321N11087"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.588,
+     "effect_t_ha": -0.2
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": -0.053,
+     "effect_t_ha": -0.133
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.133,
+     "effect_t_ha": 0.063
+    },
+    {
+     "feature": "prcp_3day_max",
+     "label": "Wettest 3-day spell",
+     "unit": "mm",
+     "value": 190.19,
+     "effect_t_ha": -0.06
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 13.0,
+     "effect_t_ha": 0.044
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 16.244,
+     "effect_t_ha": 0.021
+    }
+   ]
+  },
+  {
+   "district_slug": "sambalpur",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.453,
+   "trend_t_ha": 2.371,
+   "anomaly_pct": 3.5,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.445,
+   "lo90": 1.075,
+   "hi80": 3.462,
+   "hi90": 3.831,
+   "season_rain_anomaly_pct": 24.7,
+   "cyclones": [
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 272,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 2.076,
+     "effect_t_ha": 0.074
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.321,
+     "effect_t_ha": 0.05
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.027,
+     "effect_t_ha": 0.037
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.248,
+     "effect_t_ha": -0.028
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 15.0,
+     "effect_t_ha": 0.02
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 2.0,
+     "effect_t_ha": -0.015
+    }
+   ]
+  },
+  {
+   "district_slug": "subarnapur",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 3.386,
+   "trend_t_ha": 3.436,
+   "anomaly_pct": -1.5,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.994,
+   "lo90": 1.484,
+   "hi80": 4.778,
+   "hi90": 5.287,
+   "season_rain_anomaly_pct": 20.1,
+   "cyclones": [
+    {
+     "name": "Arnab",
+     "date": "2026-10-29",
+     "closest_km": 202,
+     "max_wind_kt": 22,
+     "sid": "2026299N16089"
+    },
+    {
+     "name": "Akvan",
+     "date": "2026-11-20",
+     "closest_km": 282,
+     "max_wind_kt": 26,
+     "sid": "2026321N11087"
+    }
+   ],
+   "drivers": [
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 4.0,
+     "effect_t_ha": -0.09
+    },
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 7.179,
+     "effect_t_ha": 0.054
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.612,
+     "effect_t_ha": 0.054
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.021,
+     "effect_t_ha": 0.037
+    },
+    {
+     "feature": "tmax_anom_mean",
+     "label": "Daytime temperature since August vs normal",
+     "unit": "degC",
+     "value": 0.2,
+     "effect_t_ha": -0.034
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 19.0,
+     "effect_t_ha": 0.024
+    }
+   ]
+  },
+  {
+   "district_slug": "sundargarh",
+   "year": 2026,
+   "lead": "Nov",
+   "model": "ensemble|compact|w=all",
+   "issued_after": "2026-11-30",
+   "forecast_t_ha": 2.138,
+   "trend_t_ha": 1.986,
+   "anomaly_pct": 7.7,
+   "baseline_anomaly_pct": -0.8,
+   "lo80": 1.259,
+   "lo90": 0.937,
+   "hi80": 3.017,
+   "hi90": 3.339,
+   "season_rain_anomaly_pct": 21.5,
+   "cyclones": [],
+   "drivers": [
+    {
+     "feature": "cyclone_exposure",
+     "label": "Cyclone exposure (wind, distance-weighted)",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": 0.079
+    },
+    {
+     "feature": "prcp_anom_recent",
+     "label": "Rainfall in the last two months vs normal",
+     "unit": "pct",
+     "value": 0.303,
+     "effect_t_ha": 0.052
+    },
+    {
+     "feature": "gwet_anom_mean",
+     "label": "Soil moisture since July vs normal",
+     "unit": "frac",
+     "value": 0.028,
+     "effect_t_ha": 0.034
+    },
+    {
+     "feature": "dry_spell_days",
+     "label": "Longest dry spell since July",
+     "unit": "days",
+     "value": 20.0,
+     "effect_t_ha": 0.012
+    },
+    {
+     "feature": "cyclone_wind_kt",
+     "label": "Cyclone wind within 150 km",
+     "unit": "kt",
+     "value": 0.0,
+     "effect_t_ha": -0.009
+    },
+    {
+     "feature": "heavy_days_season",
+     "label": "Heavy-rain days (>= 64.5 mm) this season",
+     "unit": "days",
+     "value": 1.0,
+     "effect_t_ha": 0.008
     }
    ]
   }
