@@ -1,5 +1,10 @@
 from __future__ import annotations
 
+from unittest.mock import MagicMock
+
+from backend.app.config import Settings
+from backend.app.security import client_ip
+
 SECRET = "fake-test-value-not-a-real-key"  # noqa: S105  gitleaks:allow
 
 
@@ -22,6 +27,34 @@ def test_docs_get_their_own_csp(client):
 def test_hsts_over_https(client):
     r = client.get("https://testserver/api/health")
     assert r.headers["strict-transport-security"].startswith("max-age=")
+
+
+def test_hsts_sent_when_trusted_proxy_and_https_proto(client_factory):
+    """With TRUSTED_PROXY_HOPS > 0, rightmost X-Forwarded-Proto=https triggers HSTS."""
+    with client_factory(trusted_proxy_hops=1) as c:
+        r = c.get("/api/health", headers={"x-forwarded-proto": "https"})
+        assert r.headers["strict-transport-security"].startswith("max-age=")
+
+
+def test_hsts_not_sent_when_proxy_proto_http(client_factory):
+    """With TRUSTED_PROXY_HOPS > 0, X-Forwarded-Proto=http must not trigger HSTS."""
+    with client_factory(trusted_proxy_hops=1) as c:
+        r = c.get("/api/health", headers={"x-forwarded-proto": "http"})
+        assert "strict-transport-security" not in r.headers
+
+
+def test_hsts_ignores_xff_proto_when_hops_zero(client_factory):
+    """With hops=0, X-Forwarded-Proto is ignored even if it says https."""
+    with client_factory(trusted_proxy_hops=0) as c:
+        r = c.get("/api/health", headers={"x-forwarded-proto": "https"})
+        assert "strict-transport-security" not in r.headers
+
+
+def test_hsts_not_sent_when_hops_set_but_no_proto_header(client_factory):
+    """With hops>0 but no X-Forwarded-Proto, fall back to scope scheme (http in tests)."""
+    with client_factory(trusted_proxy_hops=1) as c:
+        r = c.get("/api/health")
+        assert "strict-transport-security" not in r.headers
 
 
 def test_live_weather_is_cached(client, upstream):
@@ -54,6 +87,83 @@ def test_live_rate_limit(client_factory):
         r = c.get("/api/live/weather/cuttack")
         assert r.status_code == 429
         assert int(r.headers["retry-after"]) >= 1
+
+
+def _make_request(client_host: str = "10.0.0.1", xff: str | None = None, settings=None) -> MagicMock:
+    req = MagicMock()
+    req.client = MagicMock()
+    req.client.host = client_host
+    headers = {"x-forwarded-for": xff} if xff is not None else {}
+    req.headers = MagicMock()
+    req.headers.get = lambda k, default=None: headers.get(k, default)
+    req.app = MagicMock()
+    req.app.state = MagicMock()
+    req.app.state.settings = settings
+    return req
+
+
+def test_client_ip_ignores_spoofed_leftmost_xff_when_hops_zero():
+    req = _make_request(
+        client_host="10.0.0.1",
+        xff="1.2.3.4, 5.6.7.8",
+        settings=Settings(_env_file=None, trusted_proxy_hops=0),
+    )
+    assert client_ip(req) == "10.0.0.1"
+
+
+def test_client_ip_uses_socket_peer_when_hops_zero_regardless_of_xff():
+    req = _make_request(
+        client_host="10.0.0.1",
+        xff="99.99.99.99",
+        settings=Settings(_env_file=None, trusted_proxy_hops=0),
+    )
+    assert client_ip(req) == "10.0.0.1"
+
+
+def test_client_ip_falls_back_to_peer_when_xff_shorter_than_hops():
+    req = _make_request(
+        client_host="10.0.0.1",
+        xff="1.2.3.4",
+        settings=Settings(_env_file=None, trusted_proxy_hops=3),
+    )
+    assert client_ip(req) == "10.0.0.1"
+
+
+def test_client_ip_falls_back_to_peer_when_xff_malformed():
+    req = _make_request(
+        client_host="10.0.0.1",
+        xff="not-an-ip",
+        settings=Settings(_env_file=None, trusted_proxy_hops=1),
+    )
+    assert client_ip(req) == "10.0.0.1"
+
+
+def test_client_ip_falls_back_to_peer_when_xff_absent():
+    req = _make_request(
+        client_host="10.0.0.1",
+        xff=None,
+        settings=Settings(_env_file=None, trusted_proxy_hops=1),
+    )
+    assert client_ip(req) == "10.0.0.1"
+
+
+def test_client_ip_uses_nth_entry_from_right_of_xff():
+    req = _make_request(
+        client_host="10.0.0.1",
+        xff="203.0.113.10, 198.51.100.5, 192.0.2.7",
+        settings=Settings(_env_file=None, trusted_proxy_hops=2),
+    )
+    # 2nd from right of [203.0.113.10, 198.51.100.5, 192.0.2.7] is 198.51.100.5
+    assert client_ip(req) == "198.51.100.5"
+
+
+def test_client_ip_strips_trailing_port_from_candidate():
+    req = _make_request(
+        client_host="10.0.0.1",
+        xff="203.0.113.10:8080",
+        settings=Settings(_env_file=None, trusted_proxy_hops=1),
+    )
+    assert client_ip(req) == "203.0.113.10"
 
 
 def test_market_prices_disabled_without_key(client, upstream):
@@ -98,3 +208,77 @@ def test_spa_serving_and_path_traversal(client_factory, tmp_path):
         assert c.get("/robots.txt").text == "User-agent: *"
         assert "top secret" not in c.get("/..%2Fsecret.txt").text
         assert c.get("/api/nope").status_code == 404  # API 404s are not swallowed by the SPA
+
+
+def test_uvicorn_production_flags_ignore_rotating_xff():
+    """Integration test: start real uvicorn with production flags and FORWARDED_ALLOW_IPS=*.
+
+    Rotating X-Forwarded-For must NOT bypass the per-IP rate limit because:
+    1. --no-proxy-headers stops uvicorn from overwriting request.client.host.
+    2. trusted_proxy_hops defaults to 0, so client_ip() ignores X-Forwarded-For entirely.
+    """
+    import os
+    import signal
+    import subprocess
+    import sys
+    import time
+
+    import httpx
+
+    port = 8199
+    env = dict(os.environ)
+    env["FORWARDED_ALLOW_IPS"] = "*"
+    env["LIVE_RATE_LIMIT_PER_MINUTE"] = "2"
+
+    proc = subprocess.Popen(  # noqa: S603 - test starts uvicorn with hardcoded args
+        [
+            sys.executable,
+            "-m",
+            "uvicorn",
+            "backend.app.main:create_app",
+            "--factory",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            str(port),
+            "--no-proxy-headers",
+            "--no-server-header",
+        ],
+        env=env,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+
+    try:
+        base = f"http://127.0.0.1:{port}"
+        # Wait for server to be ready
+        ready = False
+        for _ in range(50):
+            try:
+                r = httpx.get(f"{base}/api/health", timeout=1.0)
+                if r.status_code == 200:
+                    ready = True
+                    break
+            except Exception:  # noqa: S110 - swallowing connection errors while waiting for server
+                pass
+            time.sleep(0.2)
+        assert ready, "uvicorn did not become ready"
+
+        # Rotate X-Forwarded-For on every request - all must hit the same rate-limit bucket
+        for i, spoofed in enumerate(["1.2.3.4", "5.6.7.8", "9.10.11.12"]):
+            r = httpx.get(
+                f"{base}/api/live/weather/cuttack",
+                headers={"x-forwarded-for": spoofed},
+                timeout=5.0,
+            )
+            if i < 2:
+                assert r.status_code == 200, f"request {i} should be allowed: {r.status_code}"
+            else:
+                assert r.status_code == 429, f"rotating X-Forwarded-For must not bypass rate limit: {r.status_code}"
+                assert int(r.headers["retry-after"]) >= 1
+    finally:
+        proc.send_signal(signal.SIGTERM)
+        try:
+            proc.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            proc.kill()

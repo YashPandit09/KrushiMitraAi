@@ -52,12 +52,16 @@ def create_app(settings: Settings | None = None, store: DataStore | None = None,
         lifespan=lifespan,
     )
     app.state.store = store
+    app.state.settings = settings
     app.add_middleware(GZipMiddleware, minimum_size=1024)
     if settings.cors_origins:
         app.add_middleware(
             CORSMiddleware, allow_origins=settings.cors_origins, allow_methods=["GET"], allow_credentials=False
         )
-    app.add_middleware(SecurityHeadersMiddleware)
+    app.add_middleware(
+        SecurityHeadersMiddleware,
+        trusted_proxy_hops=settings.trusted_proxy_hops,
+    )
 
     @app.exception_handler(Exception)
     async def unhandled(request: Request, exc: Exception):  # never leak internals to clients

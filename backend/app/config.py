@@ -31,6 +31,17 @@ class Settings(BaseSettings):
     market_cache_seconds: int = Field(default=6 * 3600, ge=300)
     upstream_timeout_seconds: float = Field(default=10.0, gt=0, le=60)
 
+    # Number of trusted proxies between the client and this app. 0 (default) means the
+    # socket peer is the client address and X-Forwarded-For is never used for rate
+    # limiting, so a client-controlled X-Forwarded-For cannot split the rate-limit bucket.
+    # When N > 0, the Nth entry from the RIGHT of X-Forwarded-For is used, falling back to
+    # the socket peer if the header is absent, shorter than N entries, or unparseable.
+    trusted_proxy_hops: int = Field(default=0, ge=0, le=16)
+
+    # Log the received X-Forwarded-For header alongside the socket peer. Off by default;
+    # enable temporarily after deploying behind a proxy to measure the real hop count.
+    log_forwarded_for: bool = Field(default=False)
+
     @field_validator("cors_origins", mode="before")
     @classmethod
     def _split_origins(cls, value):

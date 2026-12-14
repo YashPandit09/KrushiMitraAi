@@ -40,5 +40,9 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
   CMD python -c "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ.get('PORT', '8000') + '/api/health', timeout=4)" || exit 1
 
-# FORWARDED_ALLOW_IPS (read by uvicorn) controls which proxies may set X-Forwarded-For.
-CMD ["sh", "-c", "exec uvicorn backend.app.main:create_app --factory --host 0.0.0.0 --port \"${PORT}\" --proxy-headers --no-server-header"]
+# uvicorn must NOT run with --proxy-headers (default on) FORWARDED_ALLOW_IPS=*: that would make
+# request.client.host the leftmost (client-controlled) X-Forwarded-For entry and let any
+# client rotate it to evade the per-IP rate limit. client_ip() in backend/app/security.py
+# reads the socket peer by default (trusted_proxy_hops=0). --no-proxy-headers also stops uvicorn from
+# trusting X-Forwarded-Proto, so HSTS is driven by client_ip/X-Forwarded-Proto logic below.
+CMD ["sh", "-c", "exec uvicorn backend.app.main:create_app --factory --host 0.0.0.0 --port \"${PORT}\" --no-proxy-headers --no-server-header"]

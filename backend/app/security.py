@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import ipaddress
+import logging
 import math
 import threading
 import time
@@ -9,6 +11,8 @@ from collections import deque
 
 from fastapi import HTTPException, Request
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
+
+log = logging.getLogger(__name__)
 
 # The app is fully self-hosted (no CDNs, no third-party fonts or trackers), so the policy can be
 # strict. Inline styles are allowed because the charting library sets style attributes.
@@ -38,8 +42,9 @@ BASE_HEADERS = {
 class SecurityHeadersMiddleware:
     """Pure ASGI middleware (works with streaming and static responses)."""
 
-    def __init__(self, app: ASGIApp) -> None:
+    def __init__(self, app: ASGIApp, trusted_proxy_hops: int = 0) -> None:
         self.app = app
+        self.trusted_proxy_hops = trusted_proxy_hops
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
@@ -47,7 +52,14 @@ class SecurityHeadersMiddleware:
             return
         path: str = scope.get("path", "")
         csp = DOCS_CSP if path.startswith(DOCS_PATHS) else APP_CSP
+        # With trusted proxies, the rightmost X-Forwarded-Proto tells us the original
+        # scheme; otherwise uvicorn's scope scheme is authoritative.
         https = scope.get("scheme") == "https"
+        if not https and self.trusted_proxy_hops > 0:
+            proto = scope.get("headers", [])
+            proto_values = [v.decode().lower() for k, v in proto if k.lower() == b"x-forwarded-proto"]
+            if proto_values:
+                https = proto_values[-1].strip() == "https"
 
         async def send_with_headers(message: Message) -> None:
             if message["type"] == "http.response.start":
@@ -87,6 +99,43 @@ class RateLimiter:
 
 
 def client_ip(request: Request) -> str:
-    # uvicorn applies X-Forwarded-For only from trusted proxies (FORWARDED_ALLOW_IPS), so
-    # request.client already holds the real address behind a configured reverse proxy.
-    return request.client.host if request.client else "unknown"
+    """Return the client address used for rate limiting.
+
+    Default (``trusted_proxy_hops == 0``): the socket peer is used and
+    ``X-Forwarded-For`` is ignored entirely, so a client-controlled
+    ``X-Forwarded-For`` cannot split the rate-limit bucket.
+
+    When ``trusted_proxy_hops == N > 0``: the Nth entry from the RIGHT of
+    ``X-Forwarded-For`` is used, falling back to the socket peer when the header
+    is absent, shorter than N entries, or unparseable. This matches the deployed
+    model where only the nearest trusted proxy's client address is meaningful.
+    """
+    settings = getattr(request.app.state, "settings", None)
+    hops = getattr(settings, "trusted_proxy_hops", 0) if settings else 0
+    peer = request.client.host if request.client else "unknown"
+
+    if hops <= 0:
+        return peer
+
+    xff = request.headers.get("x-forwarded-for")
+    if settings and getattr(settings, "log_forwarded_for", False) and xff:
+        log.info("x_forwarded_for=%s peer=%s", xff, peer)
+
+    if not xff:
+        return peer
+    entries = [e.strip() for e in xff.split(",") if e.strip()]
+    if len(entries) < hops:
+        return peer
+    candidate = entries[-hops]
+    # Strip a trailing port: "1.2.3.4:8080" -> "1.2.3.4"; "[::1]:8080" -> "[::1]".
+    if candidate.startswith("["):
+        host = candidate.split("]", 1)[0] + "]"
+    elif ":" in candidate:
+        host = candidate.rsplit(":", 1)[0]
+    else:
+        host = candidate
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        return peer
+    return host
