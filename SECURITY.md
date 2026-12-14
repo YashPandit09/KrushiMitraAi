@@ -31,7 +31,12 @@ Only the latest `main` branch (and the `latest` container image) is supported.
 
 ## Deployment notes
 
-- Behind a reverse proxy, set `FORWARDED_ALLOW_IPS` to the proxy's address (or `*` only on platforms where the
-  proxy is the sole way in, such as Render). Otherwise every visitor shares one rate-limit bucket.
+- The container runs uvicorn without `--proxy-headers`, so `request.client.host` is always the
+  socket peer and a client-controlled `X-Forwarded-For` cannot evade the per-IP rate limit.
+- The rate limiter keys on the socket peer by default (`trusted_proxy_hops=0`). If you deploy
+  behind one or more trusted proxies, set `TRUSTED_PROXY_HOPS=N` so rate limiting uses the Nth
+  entry from the right of `X-Forwarded-For` (falling back to the socket peer when the header is
+  short or unparseable). Do not guess N: enable `LOG_FORWARDED_FOR=1` temporarily after
+  deploying to observe the real header, then set N accordingly.
 - The rate limiter is in memory and per instance; for multiple replicas, put a limit at the proxy as well.
 - Leave `CORS_ORIGINS` empty unless another site genuinely needs to call the API.

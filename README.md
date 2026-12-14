@@ -69,7 +69,7 @@ docker run --rm -p 8000:8000 ghcr.io/yashpandit09/krushimitra-ai:latest
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r backend/requirements.txt
 cd frontend && npm ci && npm run build && cd ..
-uvicorn backend.app.main:create_app --factory --port 8000
+uvicorn backend.app.main:create_app --factory --port 8000 --no-proxy-headers
 ```
 
 For frontend development, run the API as above and `cd frontend && npm run dev` (http://localhost:5173, proxies
@@ -85,7 +85,6 @@ The image runs on any container host (Render, Fly.io, Railway, Google Cloud Run,
 | Variable | Purpose | Default |
 |---|---|---|
 | `DATA_GOV_IN_API_KEY` | Enables live mandi prices (free key from data.gov.in) | unset (feature off) |
-| `FORWARDED_ALLOW_IPS` | Proxies trusted to set `X-Forwarded-For` (`*` on Render) | `127.0.0.1` |
 | `CORS_ORIGINS` | Extra origins allowed to call the API | empty (same-origin) |
 | `LIVE_RATE_LIMIT_PER_MINUTE` | Per-IP limit for the live endpoints | `60` |
 
