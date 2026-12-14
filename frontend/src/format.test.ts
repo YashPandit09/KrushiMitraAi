@@ -31,8 +31,8 @@ describe("colour classes", () => {
     for (const v of [-80, -20, -19.9, -10, -3.01, -3, 0, 3, 3.01, 9.99, 10, 20, 150]) {
       expect(DIVERGING.filter((c) => c.test(v))).toHaveLength(1);
     }
-    expect(classFor(DIVERGING, 0)?.token).toBe("--div-0");
-    expect(classFor(DIVERGING, -25)?.token).toBe("--div-n3");
+    expect(classFor(DIVERGING, 0)?.token).toBe("--div-neu");
+    expect(classFor(DIVERGING, -25)?.token).toBe("--div-neg");
   });
 
   it("covers the whole range exactly once (sequential)", () => {

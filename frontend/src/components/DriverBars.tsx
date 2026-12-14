@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useWidth } from "../hooks";
 import { barPath, linear } from "./scale";
 
@@ -15,7 +14,6 @@ const BAR = 12;
 /** Horizontal diverging bars: each driver's effect on the forecast, centred on zero. */
 export function DriverBars({ bars, format }: { bars: DriverBar[]; format: (v: number) => string }) {
   const [ref, width] = useWidth<HTMLDivElement>();
-  const [active, setActive] = useState<string | null>(null);
   const pad = 52; // room for the value at the tip
   const maxAbs = Math.max(0.02, ...bars.map((b) => Math.abs(b.effect)));
   const x = linear([-maxAbs, maxAbs], [pad, width - pad]);
@@ -39,13 +37,8 @@ export function DriverBars({ bars, format }: { bars: DriverBar[]; format: (v: nu
               tabIndex={0}
               role="listitem"
               aria-label={`${b.label}: ${b.value}. Effect on forecast ${format(b.effect)} tonnes per hectare`}
-              onPointerEnter={() => setActive(b.key)}
-              onPointerLeave={() => setActive(null)}
-              onFocus={() => setActive(b.key)}
-              onBlur={() => setActive(null)}
               style={{ outline: "none" }}
             >
-              <rect x={0} y={top + 2} width={width} height={ROW - 4} rx={6} fill={active === b.key ? "var(--hover)" : "transparent"} />
               <text x={4} y={top + 14} style={{ fill: "var(--ink-2)", fontSize: 13 }}>
                 {b.label}
                 <tspan style={{ fill: "var(--ink)", fontWeight: 600 }} dx={6}>
@@ -53,7 +46,7 @@ export function DriverBars({ bars, format }: { bars: DriverBar[]; format: (v: nu
                 </tspan>
               </text>
               <line className="baseline" x1={zero} x2={zero} y1={yBar - 4} y2={yBar + BAR + 4} />
-              <path d={d} fill={positive ? "var(--div-p3)" : "var(--div-n3)"} />
+              <path d={d} fill={positive ? "var(--div-pos)" : "var(--div-neg)"} />
               <text
                 x={positive ? zero + w + 6 : zero - w - 6}
                 y={yBar + BAR / 2}

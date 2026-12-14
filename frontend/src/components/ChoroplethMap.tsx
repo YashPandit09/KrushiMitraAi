@@ -1,5 +1,5 @@
 import { geoMercator, geoPath } from "d3-geo";
-import { useMemo, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 import { classFor, tokenVar, type ScaleClass } from "../colors";
 import { useWidth } from "../hooks";
@@ -49,9 +49,10 @@ interface Props {
   scale: ScaleClass[];
   ariaLabel: string;
   linkQuery?: string;
+  legend?: ReactNode;
 }
 
-export function ChoroplethMap({ geojson, data, scale, ariaLabel, linkQuery }: Props) {
+export function ChoroplethMap({ geojson, data, scale, ariaLabel, linkQuery, legend }: Props) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const [active, setActive] = useState<{ slug: string; x: number; y: number } | null>(null);
   const navigate = useNavigate();
@@ -110,8 +111,13 @@ export function ChoroplethMap({ geojson, data, scale, ariaLabel, linkQuery }: Pr
           );
         })}
       </svg>
+      {legend && <div className="map-legend-float">{legend}</div>}
       {active && tip && (
-        <div className="tooltip" role="status" style={{ left: Math.min(Math.max(active.x, 100), width - 100), top: active.y }}>
+        <div
+          className="tooltip"
+          role="status"
+          style={{ left: Math.min(Math.max(active.x, 110), width - 110), top: active.y }}
+        >
           <div className="tt-title">{tip.name}</div>
           {tip.lines.map((l) => (
             <div className="tt-row" key={l.label}>

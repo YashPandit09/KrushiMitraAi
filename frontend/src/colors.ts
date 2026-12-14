@@ -8,13 +8,9 @@ export interface ScaleClass {
 
 /** Diverging: forecast vs the district's own trend, in percent. Neutral band is ±3 %. */
 export const DIVERGING: ScaleClass[] = [
-  { token: "--div-n3", label: "≤ −20%", test: (v) => v <= -20 },
-  { token: "--div-n2", label: "−20 to −10%", test: (v) => v > -20 && v <= -10 },
-  { token: "--div-n1", label: "−10 to −3%", test: (v) => v > -10 && v < -3 },
-  { token: "--div-0", label: "within ±3%", test: (v) => v >= -3 && v <= 3 },
-  { token: "--div-p1", label: "+3 to +10%", test: (v) => v > 3 && v < 10 },
-  { token: "--div-p2", label: "+10 to +20%", test: (v) => v >= 10 && v < 20 },
-  { token: "--div-p3", label: "≥ +20%", test: (v) => v >= 20 },
+  { token: "--div-neg", label: "Below trend", test: (v) => v < -3 },
+  { token: "--div-neu", label: "Near trend", test: (v) => v >= -3 && v <= 3 },
+  { token: "--div-pos", label: "Above trend", test: (v) => v > 3 },
 ];
 
 /** Sequential: forecast yield level, t/ha (milled rice). */

@@ -33,8 +33,7 @@ export default function Methodology() {
   return (
     <div className="prose" style={{ maxWidth: "none" }}>
       <div className="page-head">
-        <div className="eyebrow">Model card</div>
-        <h1>How KrushiMitra AI forecasts yields - and how well it does</h1>
+        <h1>How KrushiMitra AI forecasts yields — and how well it does</h1>
         <p>
           Everything on this page is computed by the open pipeline in the repository and regenerated with each data
           refresh (last: {dateLabel(c.generated_at.slice(0, 10))}).
@@ -42,7 +41,7 @@ export default function Methodology() {
       </div>
 
       <div className="grid-2">
-        <section className="card">
+        <div className="card">
           <h2>What is forecast</h2>
           <p>
             {c.target}. One number per district per Kharif season (autumn + winter rice, sown June–August, harvested
@@ -53,8 +52,8 @@ export default function Methodology() {
             A forecast can be issued after the end of July, August, September, October or November. Each one uses only
             the weather, cyclone and yield information that existed on that date.
           </p>
-        </section>
-        <section className="card">
+        </div>
+        <div className="card">
           <h2>Method in one paragraph</h2>
           <p>
             <strong>Forecast = district trend × (1 + weather adjustment).</strong> The trend - a robust (Huber) line
@@ -64,10 +63,10 @@ export default function Methodology() {
             whichever of four candidates (trend only, ridge regression, gradient boosting, or their average) had the
             smallest error over the previous {ch.window_seasons} seasons.
           </p>
-        </section>
+        </div>
       </div>
 
-      <section className="card" style={{ marginTop: 16 }}>
+      <div className="card" style={{ marginTop: 16 }}>
         <h2>How well it works (2015–2024, out of sample)</h2>
         <p className="sub">
           Every number comes from forecasts made as if in real time: each season was predicted by models trained only on
@@ -118,10 +117,10 @@ export default function Methodology() {
           {weatherLeads.length > 0 &&
             `For the ${list(weatherLeads)}, the weather-aware model is in use because it beat the trend in recent seasons - see the skill columns above.`}
         </div>
-      </section>
+      </div>
 
       <div className="grid-2" style={{ marginTop: 16 }}>
-        <section className="card">
+        <div className="card">
           <h2>Uncertainty</h2>
           <p>
             The ranges are split-conformal prediction intervals: the size of the misses this system made over the
@@ -130,8 +129,8 @@ export default function Methodology() {
             {cov80.length ? `${pct(Math.min(...cov80))}–${pct(Math.max(...cov80))}` : "–"} of the time, depending on the
             issue date.
           </p>
-        </section>
-        <section className="card">
+        </div>
+        <div className="card">
           <h2>Protocol disclosure</h2>
           <p>{c.protocol.disclosure}</p>
           <p className="small muted">
@@ -139,10 +138,10 @@ export default function Methodology() {
             (test RMSE {f3(ch.fixed_split_protocol.test_rmse_mean)} t/ha). New seasons (2025 onwards) are the first truly
             independent test.
           </p>
-        </section>
+        </div>
       </div>
 
-      <section className="card" style={{ marginTop: 16 }}>
+      <div className="card" style={{ marginTop: 16 }}>
         <h2>Every candidate, including the ones not deployed</h2>
         <p className="sub">Mean RMSE across issue dates on the validation (2006–2014) and test (2015–2024) seasons.</p>
         <div className="table-wrap">
@@ -173,10 +172,10 @@ export default function Methodology() {
             </tbody>
           </table>
         </div>
-      </section>
+      </div>
 
       <div className="grid-2" style={{ marginTop: 16 }}>
-        <section className="card">
+        <div className="card">
           <h2>Data</h2>
           <ul>
             <li>
@@ -192,8 +191,8 @@ export default function Methodology() {
             neighbours (often real cyclones, droughts or pest outbreaks) are labelled; excluding them barely changes the
             scores.
           </p>
-        </section>
-        <section className="card">
+        </div>
+        <div className="card">
           <h2>Limitations</h2>
           <ul>
             <li>Weather is sampled at one point per district on a coarse grid; local storms can be missed.</li>
@@ -202,16 +201,16 @@ export default function Methodology() {
             <li>Yields are milled-rice equivalent; the paddy conversion shown is approximate (67% outturn).</li>
             <li>A statistical outlook, not farm-level advice. Consult the Department of Agriculture for decisions.</li>
           </ul>
-        </section>
+        </div>
       </div>
 
-      <section className="card" style={{ marginTop: 16 }}>
+      <div className="card" style={{ marginTop: 16 }}>
         <h2>Reproduce everything</h2>
         <p>
           <span className="kbd">python -m pipeline all</span> downloads every public input, rebuilds the data, re-runs
           all backtests and writes the files this site serves. See the repository README.
         </p>
-      </section>
+      </div>
     </div>
   );
 }

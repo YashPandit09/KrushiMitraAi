@@ -10,13 +10,15 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 function Logo() {
   return (
-    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M16 3c-5.5 4.2-8 9-8 14.2C8 23.1 11.6 27 16 27s8-3.9 8-9.8C24 12 21.5 7.2 16 3Zm0 21.5c-.6 0-1-.4-1-1V12.4c0-.6.4-1 1-1s1 .4 1 1v11.1c0 .6-.4 1-1 1Z"
-      />
-      <path fill="currentColor" opacity=".55" d="M5 27.5h22a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z" />
-    </svg>
+    <span className="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32">
+        <path
+          fill="currentColor"
+          d="M16 3c-5.5 4.2-8 9-8 14.2C8 23.1 11.6 27 16 27s8-3.9 8-9.8C24 12 21.5 7.2 16 3Zm0 21.5c-.6 0-1-.4-1-1V12.4c0-.6.4-1 1-1s1 .4 1 1v11.1c0 .6-.4 1-1 1Z"
+        />
+        <path fill="currentColor" opacity=".65" d="M5 27.5h22a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z" />
+      </svg>
+    </span>
   );
 }
 
@@ -60,7 +62,10 @@ export default function App() {
         <div className="container">
           <NavLink to="/" className="brand" aria-label="KrushiMitra AI home">
             <Logo />
-            KrushiMitra AI
+            <span>
+              KrushiMitra AI
+              <span className="brand-sub">Odisha Kharif Outlook</span>
+            </span>
           </NavLink>
           <nav className="nav" aria-label="Main">
             <NavLink to="/" end>
@@ -84,19 +89,29 @@ export default function App() {
         </Suspense>
       </main>
       <footer className="site-footer">
-        <div className="container">
-          <p>
-            KrushiMitra AI - open, district-level Kharif rice yield outlooks for Odisha. Forecasts are statistical
-            estimates with stated uncertainty, not official statistics or agronomic advice.
-          </p>
-          <p>
-            Data: DES and UPAg crop statistics (India Data Portal, ODC-By) · NASA POWER · NOAA IBTrACS · geoBoundaries
-            (ODbL) · live weather by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0).
-          </p>
-          <p>
-            Began as a Smart India Hackathon 2025 project (SIH25044). <a href="/about">Credits</a> ·{" "}
-            <a href="https://github.com/YashPandit09/KrushiMitraAi">Source code</a>
-          </p>
+        <div className="container footer-grid">
+          <div>
+            <p className="footer-title">KrushiMitra AI</p>
+            <p>
+              Open, district-level Kharif rice yield outlooks for Odisha. Forecasts are statistical estimates with
+              stated uncertainty, not official statistics or agronomic advice.
+            </p>
+          </div>
+          <div>
+            <p className="footer-title">Open Data Sources</p>
+            <p>
+              DES &amp; UPAg crop statistics (India Data Portal, ODC-By) · NASA POWER · NOAA IBTrACS · geoBoundaries
+              (ODbL) · live weather by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0).
+            </p>
+          </div>
+          <div>
+            <p className="footer-title">Project</p>
+            <p>
+              Began as a Smart India Hackathon 2025 project (SIH25044).{" "}
+              <NavLink to="/about">Credits</NavLink> ·{" "}
+              <a href="https://github.com/YashPandit09/KrushiMitraAi">Source code</a>
+            </p>
+          </div>
         </div>
       </footer>
     </>

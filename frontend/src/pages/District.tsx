@@ -71,7 +71,6 @@ export default function DistrictPage() {
 
   const d = detail.data;
   const forecast = fcs.data?.forecasts.find((f) => f.year === year && f.lead === lead);
-  // Monsoon depressions are part of normal rainfall; flag only systems of cyclonic-storm strength.
   const storms = (forecast?.cyclones ?? []).filter((c) => c.max_wind_kt >= 34);
   const seasonal = (forecast?.drivers ?? []).filter((dr) => dr.unit !== "flag");
   const futureForLead = (fcs.data?.forecasts ?? []).filter((f) => f.lead === lead).sort((a, b) => a.year - b.year);
@@ -83,6 +82,7 @@ export default function DistrictPage() {
   const mape = pastMisses.length
     ? (pastMisses.reduce((acc, r) => acc + Math.abs(r.forecast! / r.actual! - 1), 0) / pastMisses.length) * 100
     : null;
+  const trendDelta = forecast ? (forecast.forecast_t_ha / forecast.trend_t_ha - 1) * 100 : null;
 
   const backtestTable = (
     <div className="table-wrap">
@@ -154,16 +154,20 @@ export default function DistrictPage() {
   return (
     <>
       <div className="page-head">
-        <div className="eyebrow">
-          <Link to={`/?season=${year}&lead=${lead}`}>Outlook</Link> · District
-        </div>
+        <Link className="back-crumb" to={`/?season=${year}&lead=${lead}`}>
+          ← Back to Outlook
+        </Link>
         <h1>{d.name}</h1>
         <p>
           {d.aliases.length ? `Also written ${d.aliases.join(", ")}. ` : ""}
-          {d.coastal ? "Coastal district. " : ""}
-          {d.kbk ? "Part of the drought-prone KBK region. " : ""}
           Latest official Kharif rice yield: {lastOfficial ? `${tHa(lastOfficial.yield_t_ha)} (${lastOfficial.year})` : "–"}.
         </p>
+        <div className="tag-row">
+          <span className="info-tag">Kharif {year}</span>
+          {d.coastal && <span className="info-tag">Coastal district</span>}
+          {d.kbk && <span className="info-tag">KBK drought-prone region</span>}
+          {lead && <span className="info-tag">Issued after {leadName(lead)}</span>}
+        </div>
       </div>
 
       <div className="filters" role="group" aria-label="Forecast filters">
@@ -190,7 +194,12 @@ export default function DistrictPage() {
       </div>
 
       <div className="grid-2">
-        <section className="card" aria-labelledby="fc-h">
+        <div className="card" aria-labelledby="fc-h">
+          <div className="card-head">
+            <div>
+              <h2 id="fc-h">Kharif {year} forecast · issued after the {lead ? leadName(lead) : ""}</h2>
+            </div>
+          </div>
           <div className="hero">
             <span className="hero-label" id="fc-h">
               Kharif {year} forecast · issued after the {lead ? leadName(lead) : ""}
@@ -200,10 +209,12 @@ export default function DistrictPage() {
               <small>t/ha rice</small>
             </span>
             {forecast && (
-              <span className="hero-meta">
-                80% range {forecast.lo80.toFixed(2)}–{forecast.hi80.toFixed(2)} · 90% range {forecast.lo90.toFixed(2)}–
-                {forecast.hi90.toFixed(2)}
-              </span>
+              <>
+                <span className="hero-meta">
+                  80% range {forecast.lo80.toFixed(2)}–{forecast.hi80.toFixed(2)} · 90% range {forecast.lo90.toFixed(2)}–
+                  {forecast.hi90.toFixed(2)}
+                </span>
+              </>
             )}
           </div>
           {forecast && (
@@ -211,7 +222,7 @@ export default function DistrictPage() {
               <div className="tiles">
                 <div className="tile">
                   <div className="tile-label">vs trend</div>
-                  <div className="tile-value">{signedPct((forecast.forecast_t_ha / forecast.trend_t_ha - 1) * 100, 1)}</div>
+                  <div className="tile-value">{signedPct(trendDelta ?? 0, 1)}</div>
                   <div className="tile-note">trend {forecast.trend_t_ha.toFixed(2)} t/ha</div>
                 </div>
                 <div className="tile">
@@ -251,9 +262,9 @@ export default function DistrictPage() {
             </>
           )}
           {!forecast && <p className="muted">No forecast for this selection.</p>}
-        </section>
+        </div>
 
-        <section className="card" aria-labelledby="drv-h">
+        <div className="card" aria-labelledby="drv-h" style={{ marginTop: 16 }}>
           <h2 id="drv-h">What moves this forecast</h2>
           {seasonal.length > 0 ? (
             <>
@@ -273,12 +284,12 @@ export default function DistrictPage() {
           ) : (
             <div className="notice">
               <strong>Trend only at this issue date.</strong> In recent seasons, weather-adjusted forecasts issued at
-              this point were not more accurate than the district's trend, so the system uses the trend alone. Other
+              this point were not more accurate than the district&apos;s trend, so the system uses the trend alone. Other
               issue dates add rainfall, soil moisture, heat and cyclone information where that has proven useful - see{" "}
               <Link to="/methodology">How it works</Link>.
             </div>
           )}
-        </section>
+        </div>
       </div>
 
       <div className="stack" style={{ marginTop: 16 }}>
@@ -314,7 +325,7 @@ export default function DistrictPage() {
                   { color: "var(--series-1)", label: "Official", value: r?.actual != null ? tHa(r.actual) : "not yet published" },
                   { color: "var(--series-2)", label: "Forecast", value: tHa(fcVal) },
                   { label: "80% range", value: lo != null && hi != null ? `${lo.toFixed(2)}–${hi.toFixed(2)}` : "–" },
-                  ...(r?.actual && r.forecast ? [{ label: "Miss", value: signedPct((r.forecast / r.actual - 1) * 100) }] : []),
+                  ...(r?.actual && r?.forecast ? [{ label: "Miss", value: signedPct((r.forecast / r.actual - 1) * 100) }] : []),
                 ],
               };
             }}
