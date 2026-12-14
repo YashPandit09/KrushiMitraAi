@@ -220,6 +220,7 @@ def test_uvicorn_production_flags_ignore_rotating_xff():
     import os
     import signal
     import subprocess
+    import sys
     import time
 
     import httpx
@@ -231,7 +232,9 @@ def test_uvicorn_production_flags_ignore_rotating_xff():
 
     proc = subprocess.Popen(  # noqa: S603 - test starts uvicorn with hardcoded args
         [
-            ".venv\\Scripts\\uvicorn",
+            sys.executable,
+            "-m",
+            "uvicorn",
             "backend.app.main:create_app",
             "--factory",
             "--host",
