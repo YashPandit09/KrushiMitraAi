@@ -1,4 +1,4 @@
-# KrushiMitra AI
+# DhanDrishti
 
 [![CI](https://github.com/YashPandit09/KrushiMitraAi/actions/workflows/ci.yml/badge.svg)](https://github.com/YashPandit09/KrushiMitraAi/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/YashPandit09/KrushiMitraAi/actions/workflows/codeql.yml/badge.svg)](https://github.com/YashPandit09/KrushiMitraAi/actions/workflows/codeql.yml)
@@ -7,7 +7,7 @@
 **Open, district-level Kharif rice yield forecasts for all 30 districts of Odisha - built on official statistics and
 public weather data, evaluated out of sample, and shipped with calibrated uncertainty.**
 
-KrushiMitra AI forecasts each district's Kharif (autumn + winter) rice yield during the season, from the end of July
+DhanDrishti forecasts each district's Kharif (autumn + winter) rice yield during the season, from the end of July
 to the end of November. Every forecast comes with an 80% and a 90% range and a breakdown of what moved it (rainfall,
 soil moisture, heat, dry spells, cyclones). It began as our Smart India Hackathon 2025 entry for problem statement
 SIH25044 (Government of Odisha) and was rebuilt from scratch as a reproducible, deployable system - see
@@ -47,7 +47,7 @@ SIH25044 (Government of Odisha) and was rebuilt from scratch as a reproducible, 
 
 ## Demo
 
-![KrushiMitra AI demo](docs/demo.gif)
+![DhanDrishti demo](docs/demo.gif)
 
 *Short video showing the district map, forecast details, and error analysis view. Regenerate with:*
 

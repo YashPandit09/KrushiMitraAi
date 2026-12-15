@@ -2,7 +2,7 @@
 
 ## Smart India Hackathon 2025
 
-KrushiMitra AI grew out of our team's submission to **Smart India Hackathon (SIH) 2025** for problem statement
+DhanDrishti grew out of our team's submission to **Smart India Hackathon (SIH) 2025** for problem statement
 **SIH25044 - "AI-Powered Crop Yield Prediction and Optimization"**, set by the Government of Odisha under the
 Agriculture, FoodTech & Rural Development theme.
 

@@ -1,4 +1,4 @@
-# KrushiMitra AI — Interview Story & Quick Reference
+# DhanDrishti — Interview Story & Quick Reference
 
 > **Live App:** https://krushimitra-ai-92y0.onrender.com  
 > **Repository:** https://github.com/YashPandit09/KrushiMitraAi  
@@ -8,7 +8,7 @@
 
 ## 30-Second Elevator Pitch
 
-> "KrushiMitra AI is an open, end-to-end Kharif rice yield forecasting platform for all 30 districts of Odisha. Unlike typical student ML projects built on a static Kaggle CSV, it ingests real public data — DES/UPAg crop statistics, NASA POWER daily weather, NOAA IBTrACS cyclone tracks, and geoBoundaries — runs leakage-free rolling backtests from 2015–2024, reports calibrated 80%/90% prediction intervals instead of misleading point estimates, and ships as a hardened FastAPI + React/TypeScript web app with Odia (`ଓଡ଼ିଆ`) language support, full CI/CD, and a live deployment on Render."
+> "DhanDrishti is an open, end-to-end Kharif rice yield forecasting platform for all 30 districts of Odisha. Unlike typical student ML projects built on a static Kaggle CSV, it ingests real public data — DES/UPAg crop statistics, NASA POWER daily weather, NOAA IBTrACS cyclone tracks, and geoBoundaries — runs leakage-free rolling backtests from 2015–2024, reports calibrated 80%/90% prediction intervals instead of misleading point estimates, and ships as a hardened FastAPI + React/TypeScript web app with Odia (`ଓଡ଼ିଆ`) language support, full CI/CD, and a live deployment on Render."
 
 ---
 

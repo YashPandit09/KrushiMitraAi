@@ -81,10 +81,10 @@ export default function App() {
       </a>
       <header className="site-header">
         <div className="container">
-          <NavLink to="/" className="brand" aria-label="KrushiMitra AI home">
+          <NavLink to="/" className="brand" aria-label="DhanDrishti home">
             <Logo />
             <span>
-              KrushiMitra AI
+              DhanDrishti
               <span className="brand-sub">Odisha Kharif Outlook</span>
             </span>
           </NavLink>
@@ -113,7 +113,7 @@ export default function App() {
       <footer className="site-footer">
         <div className="container footer-grid">
           <div>
-            <p className="footer-title">KrushiMitra AI</p>
+            <p className="footer-title">DhanDrishti</p>
             <p>
               Open, district-level Kharif rice yield outlooks for Odisha. Forecasts are statistical estimates with
               stated uncertainty, not official statistics or agronomic advice.

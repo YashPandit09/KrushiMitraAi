@@ -22,7 +22,7 @@ log = logging.getLogger(__name__)
 
 OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast"
 AGMARKNET_URL = "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070"
-USER_AGENT = "KrushiMitraAI/1.0 (+https://github.com/YashPandit09/KrushiMitraAi)"
+USER_AGENT = "DhanDrishti/1.0 (+https://github.com/YashPandit09/KrushiMitraAi)"
 
 # Agmarknet commodity names (as published) offered in the app.
 COMMODITIES = {

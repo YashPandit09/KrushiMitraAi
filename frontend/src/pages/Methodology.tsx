@@ -33,7 +33,7 @@ export default function Methodology() {
   return (
     <div className="prose" style={{ maxWidth: "none" }}>
       <div className="page-head">
-        <h1>How KrushiMitra AI forecasts yields — and how well it does</h1>
+        <h1>How DhanDrishti forecasts yields — and how well it does</h1>
         <p>
           Everything on this page is computed by the open pipeline in the repository and regenerated with each data
           refresh (last: {dateLabel(c.generated_at.slice(0, 10))}).

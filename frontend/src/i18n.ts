@@ -1,10 +1,10 @@
-/** Simple i18n for KrushiMitra AI. English and Odia (ଓଡ଼ିଆ). */
+/** Simple i18n for DhanDrishti. English and Odia (ଓଡ଼ିଆ). */
 
 export type Lang = "en" | "or";
 
 const translations: Record<Lang, Record<string, string>> = {
   en: {
-    "brand": "KrushiMitra AI",
+    "brand": "DhanDrishti",
     "brand-sub": "Odisha Kharif Outlook",
     "nav-outlook": "Outlook",
     "nav-how-it-works": "How it works",

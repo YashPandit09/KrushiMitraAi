@@ -61,8 +61,8 @@ jobs:
         run: |
           docker run -d --name app -p 8000:8000 krushimitra-ai:ci
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/api/health && break; sleep 2; done
-          curl -fsS http://127.0.0.1:8000/ | grep -q "KrushiMitra AI"
-          curl -fsS http://127.0.0.1:8000/district/cuttack | grep -q "KrushiMitra AI"
+          curl -fsS http://127.0.0.1:8000/ | grep -q "DhanDrishti"
+          curl -fsS http://127.0.0.1:8000/district/cuttack | grep -q "DhanDrishti"
           curl -fsS http://127.0.0.1:8000/api/districts | python3 -c "import sys, json; assert len(json.load(sys.stdin)) == 30"
           curl -fsS -D - -o /dev/null http://127.0.0.1:8000/ | grep -qi "content-security-policy"
           test "$(docker inspect --format '{{.Config.User}}' krushimitra-ai:ci)" = "app"

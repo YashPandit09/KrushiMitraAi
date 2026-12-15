@@ -1,4 +1,4 @@
-"""KrushiMitra AI - FastAPI application.
+"""DhanDrishti - FastAPI application.
 
 Serves the processed forecast data (read-only), two cached live proxies (weather, mandi prices)
 and, in production, the built React frontend from the same origin.
@@ -43,7 +43,7 @@ def create_app(settings: Settings | None = None, store: DataStore | None = None,
         await client.aclose()
 
     app = FastAPI(
-        title="KrushiMitra AI",
+        title="DhanDrishti",
         version=__version__,
         description="Kharif rice yield forecasts for Odisha's 30 districts, with honest uncertainty.",
         docs_url="/api/docs",

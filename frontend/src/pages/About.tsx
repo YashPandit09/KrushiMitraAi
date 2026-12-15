@@ -2,7 +2,7 @@ export default function About() {
   return (
     <div className="prose" style={{ maxWidth: "none" }}>
       <div className="page-head">
-        <h1>About KrushiMitra AI</h1>
+        <h1>About DhanDrishti</h1>
         <p>
           An open, reproducible system for district-level Kharif rice yield outlooks in Odisha — built on public data,
           evaluated honestly, and free to run anywhere.
@@ -13,7 +13,7 @@ export default function About() {
         <div className="card">
           <h2>Where it started</h2>
           <p>
-            KrushiMitra AI began as our team&apos;s entry to <strong>Smart India Hackathon 2025</strong>, problem statement{" "}
+            DhanDrishti began as our team&apos;s entry to <strong>Smart India Hackathon 2025</strong>, problem statement{" "}
             <strong>SIH25044 - &quot;AI-Powered Crop Yield Prediction and Optimization&quot;</strong>, set by the Government of
             Odisha.
           </p>
