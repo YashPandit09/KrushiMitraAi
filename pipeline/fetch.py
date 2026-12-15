@@ -18,7 +18,7 @@ from .geo import district_centroids
 
 log = logging.getLogger(__name__)
 
-USER_AGENT = "KrushiMitraAI-pipeline/1.0 (+https://github.com/YashPandit09/KrushiMitraAi)"
+USER_AGENT = "DhanDrishti-pipeline/1.0 (+https://github.com/YashPandit09/DhanDrishti)"
 TIMEOUT = (15, 300)  # connect, read seconds
 
 

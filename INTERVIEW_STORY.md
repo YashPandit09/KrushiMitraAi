@@ -1,7 +1,7 @@
 # DhanDrishti — Interview Story & Quick Reference
 
 > **Live App:** https://krushimitra-ai-92y0.onrender.com  
-> **Repository:** https://github.com/YashPandit09/KrushiMitraAi  
+> **Repository:** https://github.com/YashPandit09/DhanDrishti  
 > **Stack:** Python · FastAPI · scikit-learn / LightGBM · React · TypeScript · Vite · Docker · GitHub Actions · Render
 
 ---

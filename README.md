@@ -1,7 +1,7 @@
 # DhanDrishti
 
-[![CI](https://github.com/YashPandit09/KrushiMitraAi/actions/workflows/ci.yml/badge.svg)](https://github.com/YashPandit09/KrushiMitraAi/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/YashPandit09/KrushiMitraAi/actions/workflows/codeql.yml/badge.svg)](https://github.com/YashPandit09/KrushiMitraAi/actions/workflows/codeql.yml)
+[![CI](https://github.com/YashPandit09/DhanDrishti/actions/workflows/ci.yml/badge.svg)](https://github.com/YashPandit09/DhanDrishti/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/YashPandit09/DhanDrishti/actions/workflows/codeql.yml/badge.svg)](https://github.com/YashPandit09/DhanDrishti/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Open, district-level Kharif rice yield forecasts for all 30 districts of Odisha - built on official statistics and
@@ -62,8 +62,8 @@ cd frontend && npx playwright test --reporter=line
 ### Docker (recommended)
 
 ```bash
-git clone https://github.com/YashPandit09/KrushiMitraAi.git
-cd KrushiMitraAi
+git clone https://github.com/YashPandit09/DhanDrishti.git
+cd DhanDrishti
 docker compose up --build
 ```
 
@@ -89,7 +89,7 @@ For frontend development, run the API as above and `cd frontend && npm run dev` 
 
 ## Deploy
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/YashPandit09/KrushiMitraAi)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/YashPandit09/DhanDrishti)
 
 The image runs on any container host (Render, Fly.io, Railway, Google Cloud Run, a VPS) and listens on `$PORT`
 (default 8000). The app needs no database and no secrets. Optional settings:

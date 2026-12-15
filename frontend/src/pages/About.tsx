@@ -35,7 +35,7 @@ export default function About() {
               Code is released under the MIT licence. Data files keep their original licences (DES/UPAg via the India
               Data Portal: ODC-By; geoBoundaries: ODbL; NASA POWER and NOAA IBTrACS: public; Open-Meteo: CC BY 4.0).
               Source and documentation:{" "}
-              <a href="https://github.com/YashPandit09/KrushiMitraAi">github.com/YashPandit09/KrushiMitraAi</a>.
+              <a href="https://github.com/YashPandit09/DhanDrishti">github.com/YashPandit09/DhanDrishti</a>.
             </p>
             <p>
               Found a security problem? Please report it privately through the repository's security advisories rather

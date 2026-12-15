@@ -131,7 +131,7 @@ export default function App() {
             <p>
               Began as a Smart India Hackathon 2025 project (SIH25044).{" "}
               <NavLink to="/about">Credits</NavLink> ·{" "}
-              <a href="https://github.com/YashPandit09/KrushiMitraAi">Source code</a>
+              <a href="https://github.com/YashPandit09/DhanDrishti">Source code</a>
             </p>
           </div>
         </div>
