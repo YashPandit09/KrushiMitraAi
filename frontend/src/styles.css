@@ -207,6 +207,12 @@ a {
 .theme-toggle:hover {
   background: var(--hover);
 }
+.lang-toggle {
+  width: auto;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  min-height: 34px;
+}
 
 .site-footer {
   margin-top: 48px;

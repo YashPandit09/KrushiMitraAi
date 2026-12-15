@@ -11,6 +11,7 @@ import { RainColumns } from "../components/RainColumns";
 import { ErrorNote, Loading, WarningIcon } from "../components/State";
 import { dateLabel, driverValue, leadName, monthName, paddyQuintalPerAcre, signed, signedPct, tHa } from "../format";
 import { useAsync } from "../hooks";
+import { t } from "../i18n";
 import type { Lead } from "../types";
 
 /** IMD classification by maximum sustained wind (knots). */
@@ -65,6 +66,7 @@ export default function DistrictPage() {
 
   const bt = useAsync((s) => (lead ? api.backtest(slug, lead, s) : Promise.resolve(undefined)), [slug, lead]);
   const season = useAsync((s) => (year ? api.seasonWeather(slug, year, s) : Promise.resolve(undefined)), [slug, year]);
+  const worstMisses = useAsync(() => api.districtErrorAnalysis(slug, lead, 5), [slug, lead]);
 
   if (detail.error) return <ErrorNote error={detail.error} />;
   if (!detail.data || !meta.data) return <Loading />;
@@ -288,6 +290,59 @@ export default function DistrictPage() {
               issue dates add rainfall, soil moisture, heat and cyclone information where that has proven useful - see{" "}
               <Link to="/methodology">How it works</Link>.
             </div>
+          )}
+        </div>
+
+        <div className="card" aria-labelledby="err-h" style={{ marginTop: 16 }}>
+          <h2 id="err-h">{t("worst-misses", "en")}</h2>
+          {worstMisses.error ? (
+            <p className="muted">{t("no-error-analysis", "en")}</p>
+          ) : !worstMisses.data ? (
+            <p className="muted">{t("loading", "en")}</p>
+          ) : worstMisses.data.worst_misses.length === 0 ? (
+            <p className="muted">No historical misses found.</p>
+          ) : (
+            <>
+              <p className="sub">
+                Out-of-sample backtests show when the forecast missed the official yield. Rows are sorted by largest absolute miss.
+              </p>
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Year</th>
+                      <th className="num">Official (t/ha)</th>
+                      <th className="num">Forecast (t/ha)</th>
+                      <th className="num">Miss (t/ha)</th>
+                      <th className="num">Miss (%)</th>
+                      <th className="num">Inside 80%</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {worstMisses.data.worst_misses.map((m: { year: number; actual_t_ha: number | null; forecast_t_ha: number | null; error_t_ha: number | null; error_pct: number | null; within_80_percent: boolean | null; qc_flag: string | null }) => (
+                      <tr key={m.year}>
+                        <td>{m.year}</td>
+                        <td className="num">{m.actual_t_ha?.toFixed(2) ?? "–"}</td>
+                        <td className="num">{m.forecast_t_ha?.toFixed(2) ?? "–"}</td>
+                        <td className="num">
+                          {m.error_t_ha != null
+                            ? (m.error_t_ha >= 0 ? "+" : "") + m.error_t_ha.toFixed(2)
+                            : "–"}
+                        </td>
+                        <td className="num">
+                          {m.error_pct != null
+                            ? (m.error_pct >= 0 ? "+" : "") + m.error_pct.toFixed(1) + "%"
+                            : "–"}
+                        </td>
+                        <td className="num">
+                          {m.within_80_percent ? "Yes" : "No"}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </div>
       </div>

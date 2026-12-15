@@ -4,15 +4,6 @@ import { api } from "../api";
 import { classFor, DIVERGING, SEQUENTIAL, tokenVar } from "../colors";
 import { ChoroplethMap, ScaleLegend, type MapDatum } from "../components/ChoroplethMap";
 import { Figure } from "../components/Figure";
-import {
-  AnimatedReveal,
-  BlurText,
-  CountUp,
-  HeroBackdrop,
-  ShinyText,
-  SplitText,
-  SpotlightCard,
-} from "../components/reactbits";
 import { ErrorNote, MapSkeleton } from "../components/State";
 import { dateLabel, leadName, signedPct, tHa } from "../format";
 import { useAsync } from "../hooks";
@@ -192,29 +183,16 @@ export default function Overview() {
 
   return (
     <>
-      <HeroBackdrop>
-        <div className="rb-pill-badge">
-          <span className="rb-pulse-dot" aria-hidden="true" />
-          <ShinyText>
-            Kharif {year} · {status} &nbsp;|&nbsp; Weather data through {dateLabel(meta.data.weather_through)}
-          </ShinyText>
+      <div className="page-head">
+        <div className="eyebrow">
+          Kharif {year} · {status}
         </div>
-        <SplitText
-          as="h1"
-          text="Kharif rice yield outlook for Odisha's 30 districts"
-          effect="rise"
-          splitType="chars"
-          delay={18}
-          duration={0.62}
-          staggerFrom="start"
-          trigger="mount"
-          hoverEffect="lift"
-        />
-        <BlurText>
-          Each forecast starts from the district&apos;s long-run yield trend and — at issue dates where that has proven
-          useful — adjusts it for this season&apos;s rainfall, soil moisture, heat and cyclones, using only what was known on
+        <h1>Kharif rice yield outlook for Odisha&apos;s 30 districts</h1>
+        <p>
+          Each forecast starts from the district&apos;s long-run yield trend and &mdash; at issue dates where that has proven
+          useful &mdash; adjusts it for this season&apos;s rainfall, soil moisture, heat and cyclones, using only what was known on
           the issue date. Ranges are calibrated on past misses.
-        </BlurText>
+        </p>
 
         {districts.data && districts.data.length > 0 && (
           <div className="district-finder" style={{ marginTop: 16 }}>
@@ -284,9 +262,8 @@ export default function Overview() {
             </div>
           </div>
         )}
-      </HeroBackdrop>
+      </div>
 
-      <AnimatedReveal delayMs={80}>
       <div className="filters" role="group" aria-label="Forecast filters">
         <label className="field">
           Season
@@ -321,7 +298,6 @@ export default function Overview() {
           </div>
         </div>
       </div>
-      </AnimatedReveal>
 
       <div className="grid-2">
         <Figure
@@ -342,108 +318,90 @@ export default function Overview() {
         </Figure>
 
         <div className="stack">
-          <AnimatedReveal delayMs={160}>
-            <SpotlightCard ariaLabelledBy="state-h" spotlightColor="rgba(16, 185, 129, 0.15)">
-              <div className="hero">
-                <span className="hero-label" id="state-h">
-                  Odisha, area-weighted forecast
-                </span>
-                <span className="hero-value">
-                  {st ? <CountUp to={st.forecast_t_ha} decimals={2} durationMs={550} /> : "–"}
-                  <small>t/ha</small>
-                </span>
-                <span className="hero-meta">
-                  {st ? `80% range ${st.lo80.toFixed(2)}–${st.hi80.toFixed(2)} · trend ${st.trend_t_ha.toFixed(2)}` : ""}
-                </span>
-                {st && (
-                  <div className="hero-range-bar" aria-hidden="true">
-                    <div
-                      className="hero-range-fill"
-                      style={{ width: `${Math.min(100, Math.max(12, (st.forecast_t_ha / 3.5) * 100))}%` }}
-                    />
-                  </div>
-                )}
+          <div className="card" aria-labelledby="state-h">
+            <div className="card-head">
+              <div>
+                <h2 id="state-h">Odisha, area-weighted forecast</h2>
               </div>
-              <div className="tiles">
-                <div className="tile">
-                  <div className="tile-label">vs trend</div>
-                  <div className="tile-value">
-                    {st != null ? signedPct((st.forecast_t_ha / st.trend_t_ha - 1) * 100, 1) : "–"}
-                  </div>
-                  <div className="tile-note">weather &amp; cyclone adjustment</div>
+            </div>
+            <div className="hero">
+              <span className="hero-label" id="state-h">
+                Odisha, area-weighted forecast
+              </span>
+              <span className="hero-value">
+                {st ? st.forecast_t_ha.toFixed(2) : "–"}
+                <small>t/ha</small>
+              </span>
+              <span className="hero-meta">
+                {st ? `80% range ${st.lo80.toFixed(2)}–${st.hi80.toFixed(2)} · trend ${st.trend_t_ha.toFixed(2)}` : ""}
+              </span>
+            </div>
+            <div className="tiles">
+              <div className="tile">
+                <div className="tile-label">vs trend</div>
+                <div className="tile-value">
+                  {st != null ? signedPct((st.forecast_t_ha / st.trend_t_ha - 1) * 100, 1) : "–"}
                 </div>
-                <div className="tile">
-                  <div className="tile-label">Districts below trend</div>
-                  <div className="tile-value">
-                    {rows.length ? <CountUp to={below} decimals={0} durationMs={500} /> : "–"}{" "}
-                    <span className="muted small">of {rows.length}</span>
-                  </div>
-                  <div className="tile-note">more than 3% below</div>
-                </div>
-                <div className="tile">
-                  <div className="tile-label">Weather data through</div>
-                  <div className="tile-value" style={{ fontSize: "1.05rem" }}>
-                    {dateLabel(meta.data.weather_through)}
-                  </div>
-                  <div className="tile-note">NASA POWER, daily</div>
-                </div>
+                <div className="tile-note">weather &amp; cyclone adjustment</div>
               </div>
-            </SpotlightCard>
-          </AnimatedReveal>
+              <div className="tile">
+                <div className="tile-label">Districts below trend</div>
+                <div className="tile-value">
+                  {rows.length ? below : "–"} <span className="muted small">of {rows.length}</span>
+                </div>
+                <div className="tile-note">more than 3% below</div>
+              </div>
+              <div className="tile">
+                <div className="tile-label">Weather data through</div>
+                <div className="tile-value" style={{ fontSize: "1.08rem" }}>
+                  {dateLabel(meta.data.weather_through)}
+                </div>
+                <div className="tile-note">NASA POWER, daily</div>
+              </div>
+            </div>
+          </div>
 
-          <AnimatedReveal delayMs={220}>
-            <SpotlightCard ariaLabelledBy="trust-h" spotlightColor="rgba(16, 185, 129, 0.15)">
-              <h2 id="trust-h">How much to trust this</h2>
-              {typical ? (
-                <>
-                  <div className="trust-stats">
-                    <div className="trust-stat">
-                      <div className="trust-stat-num">
-                        <CountUp to={typical.mape} decimals={0} durationMs={550} suffix="%" />
-                      </div>
-                      <div className="trust-stat-label">Avg. district miss (2015–24)</div>
-                    </div>
-                    {stateTypical && (
-                      <div className="trust-stat">
-                        <div className="trust-stat-num">
-                          <CountUp to={stateTypical.mape} decimals={0} durationMs={550} suffix="%" />
-                        </div>
-                        <div className="trust-stat-label">Avg. state-wide miss</div>
-                      </div>
-                    )}
-                    <div className="trust-stat">
-                      <div className="trust-stat-num">
-                        {coverage != null ? (
-                          <CountUp to={Math.round(coverage * 100)} decimals={0} durationMs={550} suffix="%" />
-                        ) : (
-                          "–"
-                        )}
-                      </div>
-                      <div className="trust-stat-label">Inside 80% range</div>
-                    </div>
+          <div className="card" aria-labelledby="trust-h" style={{ marginTop: 16 }}>
+            <h2 id="trust-h">How much to trust this</h2>
+            {typical ? (
+              <>
+                <div className="trust-stats">
+                  <div className="trust-stat">
+                    <div className="trust-stat-num">{typical.mape.toFixed(0)}%</div>
+                    <div className="trust-stat-label">Avg. district miss (2015&ndash;24)</div>
                   </div>
-                  <p className="sub" style={{ marginBottom: 6 }}>
-                    In 2015–2024 backtests at this issue date, district forecasts missed the official yield by{" "}
-                    <strong>{typical.mape.toFixed(0)}%</strong> on average
-                    {stateTypical ? (
-                      <>
-                        {" "}
-                        (the state-wide figure by <strong>{stateTypical.mape.toFixed(0)}%</strong>)
-                      </>
-                    ) : null}
-                    . The 80% range contained the official figure {coverage != null ? `${Math.round(coverage * 100)}%` : "–"}{" "}
-                    of the time.
-                  </p>
-                </>
-              ) : (
-                <p className="sub">Loading backtest results…</p>
-              )}
-              <p className="small muted" style={{ margin: 0 }}>
-                District statistics swing a lot from year to year. Use the range, not just the central number.{" "}
-                <Link to="/methodology">See how it works</Link>.
-              </p>
-            </SpotlightCard>
-          </AnimatedReveal>
+                  {stateTypical && (
+                    <div className="trust-stat">
+                      <div className="trust-stat-num">{stateTypical.mape.toFixed(0)}%</div>
+                      <div className="trust-stat-label">Avg. state-wide miss</div>
+                    </div>
+                  )}
+                  <div className="trust-stat">
+                    <div className="trust-stat-num">{coverage != null ? Math.round(coverage * 100) : "–"}%</div>
+                    <div className="trust-stat-label">Inside 80% range</div>
+                  </div>
+                </div>
+                <p className="sub" style={{ marginBottom: 6 }}>
+                  In 2015–2024 backtests at this issue date, district forecasts missed the official yield by{" "}
+                  <strong>{typical.mape.toFixed(0)}%</strong> on average
+                  {stateTypical ? (
+                    <>
+                      {" "}
+                      (the state-wide figure by <strong>{stateTypical.mape.toFixed(0)}%</strong>)
+                    </>
+                  ) : null}
+                  . The 80% range contained the official figure {coverage != null ? `${Math.round(coverage * 100)}%` : "–"}{" "}
+                  of the time.
+                </p>
+              </>
+            ) : (
+              <p className="sub">Loading backtest results…</p>
+            )}
+            <p className="small muted" style={{ margin: 0 }}>
+              District statistics swing a lot from year to year. Use the range, not just the central number.{" "}
+              <Link to="/methodology">See how it works</Link>.
+            </p>
+          </div>
         </div>
       </div>
     </>

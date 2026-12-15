@@ -45,6 +45,18 @@ SIH25044 (Government of Odisha) and was rebuilt from scratch as a reproducible, 
 - The conformal ranges are well calibrated (slightly conservative).
 - Exact, regenerated numbers: [docs/MODEL_CARD.md](docs/MODEL_CARD.md) and the app's *How it works* page.
 
+## Demo
+
+![KrushiMitra AI demo](docs/demo.gif)
+
+*Short video showing the district map, forecast details, and error analysis view. Regenerate with:*
+
+```bash
+# Requires playwright: cd frontend && npx playwright install
+cd frontend && npx playwright test --reporter=line
+# Screenshots saved to playwright-report/
+```
+
 ## Quick start
 
 ### Docker (recommended)
@@ -148,9 +160,8 @@ secrets and vulnerable dependencies. Details and how to report a vulnerability: 
 
 ## Credits and licence
 
-Built on the work of our Smart India Hackathon 2025 team (problem statement SIH25044, Government of Odisha). The
-original prototype is [Shaunakrane914/Yield-Ai](https://github.com/Shaunakrane914/Yield-Ai); full acknowledgements
-and data citations are in [CREDITS.md](CREDITS.md).
+Built on the work of our Smart India Hackathon 2025 team (problem statement SIH25044, Government of Odisha). Full
+acknowledgements and data citations are in [CREDITS.md](CREDITS.md).
 
 Code: [MIT](LICENSE). Data files keep their source licences ([data/README.md](data/README.md)). Forecasts are
 statistical estimates, not official statistics or agronomic advice.

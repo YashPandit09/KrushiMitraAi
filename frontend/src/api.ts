@@ -61,6 +61,19 @@ export const api = {
     get<{ forecasts: Forecast[] }>(`/api/forecasts/${encodeURIComponent(slug)}`, signal),
   backtest: (slug: string, lead: Lead, signal?: AbortSignal) =>
     get<{ rows: BacktestRow[] }>(`/api/backtest/${encodeURIComponent(slug)}?${q({ lead })}`, signal),
+  districtErrorAnalysis: (slug: string, lead: Lead, limit: number, signal?: AbortSignal) =>
+    get<{ district: string; lead: string; worst_misses: Array<{
+      year: number;
+      actual_t_ha: number | null;
+      forecast_t_ha: number | null;
+      error_t_ha: number | null;
+      error_pct: number | null;
+      within_80_percent: boolean | null;
+      qc_flag: string | null;
+    }> }>(
+      `/api/districts/${encodeURIComponent(slug)}/error-analysis?${q({ lead, limit })}`,
+      signal,
+    ),
   modelCard: (signal?: AbortSignal) => get<ModelCard>("/api/model-card", signal),
   liveWeather: (slug: string, signal?: AbortSignal) =>
     get<{ days: LiveDay[]; source: string; fetched_at: string }>(

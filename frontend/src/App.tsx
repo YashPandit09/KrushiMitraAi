@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState } from "react";
 import { NavLink, Route, Routes } from "react-router";
 import { currentTheme, saveTheme, type Theme } from "./theme";
+import { currentLang, saveLang, type Lang } from "./i18n";
 
 const Overview = lazy(() => import("./pages/Overview"));
 const DistrictPage = lazy(() => import("./pages/District"));
@@ -52,6 +53,26 @@ function ThemeToggle() {
   );
 }
 
+function LangToggle() {
+  const [lang, setLang] = useState<Lang>(() => currentLang());
+  const next: Lang = lang === "en" ? "or" : "en";
+  return (
+    <button
+      type="button"
+      className="theme-toggle lang-toggle"
+      aria-label={lang === "en" ? "Switch to Odia" : "Switch to English"}
+      title={lang === "en" ? "Switch to Odia" : "Switch to English"}
+      onClick={() => {
+        saveLang(next);
+        setLang(next);
+        window.location.reload();
+      }}
+    >
+      {lang === "en" ? "ଓଡ଼ିଆ" : "EN"}
+    </button>
+  );
+}
+
 export default function App() {
   return (
     <>
@@ -74,6 +95,7 @@ export default function App() {
             <NavLink to="/methodology">How it works</NavLink>
             <NavLink to="/about">About</NavLink>
           </nav>
+          <LangToggle />
           <ThemeToggle />
         </div>
       </header>

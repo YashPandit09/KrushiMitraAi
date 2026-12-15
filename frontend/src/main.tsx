@@ -4,7 +4,6 @@ import { BrowserRouter } from "react-router";
 import App from "./App";
 import { applyTheme, storedTheme } from "./theme";
 import "./styles.css";
-import "./reactbits.css";
 
 applyTheme(storedTheme());
 

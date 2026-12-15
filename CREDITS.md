@@ -6,9 +6,6 @@ KrushiMitra AI grew out of our team's submission to **Smart India Hackathon (SIH
 **SIH25044 - "AI-Powered Crop Yield Prediction and Optimization"**, set by the Government of Odisha under the
 Agriculture, FoodTech & Rural Development theme.
 
-The hackathon prototype - known during SIH as *KrushiBandhu AI* / *Yield-Ai* - lives at
-[github.com/Shaunakrane914/Yield-Ai](https://github.com/Shaunakrane914/Yield-Ai).
-
 **SIH 2025 team** (the idea, the problem framing and the first prototype):
 
 - Shaunak Rane - [@Shaunakrane914](https://github.com/Shaunakrane914)

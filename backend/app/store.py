@@ -153,3 +153,113 @@ class DataStore:
 
     def forecasts_for_district(self, slug: str) -> list[dict]:
         return [f for f in self.forecasts["forecasts"] if f["district_slug"] == slug]
+
+    # ------------------------------------------------------------------ error analysis
+    def error_analysis(self, slug: str, year: int | None = None, lead: str = "Oct") -> dict | None:
+        """Return error analysis for a district-season.
+
+        If ``year`` is given, returns analysis for that specific season.
+        If ``year`` is None, returns the season with the largest absolute miss.
+        Uses backtest (out-of-sample) data so the forecast was made before harvest.
+        """
+        rows = self.backtest.get((slug, lead), [])
+        valid = [
+            r
+            for r in rows
+            if r["actual"] is not None and r["forecast"] is not None
+        ]
+        if not valid:
+            return None
+
+        if year is not None:
+            target = next((r for r in valid if r["year"] == year), None)
+            if target is None:
+                return None
+        else:
+            target = max(
+                valid,
+                key=lambda r: abs((r["forecast"] or 0.0) - (r["actual"] or 0.0)),
+            )
+
+        forecast = target["forecast"]
+        actual = target["actual"]
+        error = forecast - actual
+        error_pct = (error / actual * 100.0) if actual else None
+
+        within_80 = (
+            target["lo80"] is not None
+            and target["hi80"] is not None
+            and target["lo80"] <= actual <= target["hi80"]
+        )
+
+        # Weather context: Jun-Nov of the season year
+        weather_months = [
+            w
+            for w in self.weather.get(slug, [])
+            if w["year"] == target["year"] and 6 <= w["month"] <= 11
+        ]
+        weather_months.sort(key=lambda w: w["month"])
+
+        # Season rainfall anomaly vs normal
+        season_prcp = sum((w["prcp"] or 0.0) for w in weather_months)
+        season_prcp_normal = sum(
+            (w["prcp_normal"] or 0.0) for w in weather_months
+        )
+        prcp_anom_pct = (
+            (season_prcp / season_prcp_normal - 1.0) * 100.0
+            if season_prcp_normal
+            else None
+        )
+
+        # Kharif actual yield context
+        kharif_rows = [k for k in self.kharif.get(slug, []) if k["year"] == target["year"]]
+        kharif = kharif_rows[0] if kharif_rows else None
+
+        return {
+            "district_slug": slug,
+            "year": target["year"],
+            "lead": lead,
+            "actual_t_ha": round(actual, 3),
+            "forecast_t_ha": round(forecast, 3),
+            "trend_t_ha": round(target["trend"], 3) if target["trend"] is not None else None,
+            "error_t_ha": round(error, 3),
+            "error_pct": round(error_pct, 1) if error_pct is not None else None,
+            "within_80_percent": within_80,
+            "qc_flag": target["qc_flag"],
+            "season_rain_anomaly_pct": round(prcp_anom_pct, 1) if prcp_anom_pct is not None else None,
+            "weather_months": weather_months,
+            "kharif": kharif,
+        }
+
+    def worst_misses(self, slug: str, lead: str = "Oct", limit: int = 5) -> list[dict]:
+        """Return the ``limit`` largest absolute misses for a district, from backtest data."""
+        rows = self.backtest.get((slug, lead), [])
+        valid = [
+            r
+            for r in rows
+            if r["actual"] is not None and r["forecast"] is not None
+        ]
+        valid.sort(
+            key=lambda r: abs((r["forecast"] or 0.0) - (r["actual"] or 0.0)),
+            reverse=True,
+        )
+        out = []
+        for r in valid[:limit]:
+            error = (r["forecast"] or 0.0) - (r["actual"] or 0.0)
+            actual = r["actual"]
+            out.append(
+                {
+                    "year": r["year"],
+                    "actual_t_ha": round(actual, 3),
+                    "forecast_t_ha": round(r["forecast"], 3),
+                    "error_t_ha": round(error, 3),
+                    "error_pct": round(error / actual * 100.0, 1) if actual else None,
+                    "within_80_percent": (
+                        r["lo80"] is not None
+                        and r["hi80"] is not None
+                        and r["lo80"] <= actual <= r["hi80"]
+                    ),
+                    "qc_flag": r["qc_flag"],
+                }
+            )
+        return out

@@ -190,6 +190,23 @@ def create_app(settings: Settings | None = None, store: DataStore | None = None,
         district_or_404(slug)
         return {"district": slug, "lead": lead, "rows": store.backtest.get((slug, lead), [])}
 
+    @app.get("/api/districts/{slug}/error-analysis", tags=["districts"])
+    def district_error_analysis_worst(slug: Slug, lead: Lead = "Oct", limit: int = 5) -> dict:
+        district_or_404(slug)
+        return {
+            "district": slug,
+            "lead": lead,
+            "worst_misses": store.worst_misses(slug, lead, limit),
+        }
+
+    @app.get("/api/districts/{slug}/error-analysis/{year}", tags=["districts"])
+    def district_error_analysis_year(slug: Slug, year: int, lead: Lead = "Oct") -> dict:
+        district_or_404(slug)
+        analysis = store.error_analysis(slug, year, lead)
+        if analysis is None:
+            raise HTTPException(status_code=404, detail="No error analysis for this district-season")
+        return {"district": slug, **analysis}
+
     # ------------------------------------------------------------------ live proxies
     def live(request: Request) -> LiveServices:
         limiter.check(client_ip(request))

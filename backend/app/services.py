@@ -8,7 +8,10 @@ much traffic the app receives. API keys never leave the server.
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
+import sqlite3
+import threading
 import time
 from collections.abc import Awaitable, Callable
 from typing import Any
@@ -65,6 +68,65 @@ class TTLCache:
             return value
 
 
+class SQLiteTTLCache:
+    """SQLite-backed TTL cache that persists across container restarts.
+
+    Used for weather responses so a container restart does not immediately
+    re-hit Open-Meteo (which rate-limits Render's shared egress IP).
+    """
+
+    def __init__(self, db_path: str = "/tmp/krushimitra_weather_cache.db", default_ttl: float = 1800.0) -> None:  # noqa: S108
+        self.db_path = db_path
+        self.default_ttl = default_ttl
+        self._lock = threading.Lock()
+        self._init_db()
+
+    def _init_db(self) -> None:
+        with self._lock:
+            conn = sqlite3.connect(self.db_path)
+            try:
+                conn.execute(
+                    """
+                    CREATE TABLE IF NOT EXISTS cache (
+                        key TEXT PRIMARY KEY,
+                        value TEXT NOT NULL,
+                        expires_at REAL NOT NULL
+                    )
+                    """
+                )
+                conn.execute("CREATE INDEX IF NOT EXISTS idx_cache_expires ON cache(expires_at)")
+                conn.commit()
+            finally:
+                conn.close()
+
+    def get(self, key: str) -> Any | None:
+        with self._lock:
+            conn = sqlite3.connect(self.db_path)
+            try:
+                row = conn.execute(
+                    "SELECT value FROM cache WHERE key = ? AND expires_at > ?",
+                    (key, time.time()),
+                ).fetchone()
+            finally:
+                conn.close()
+        if row is None:
+            return None
+        return json.loads(row[0])
+
+    def set(self, key: str, value: Any, ttl: float | None = None) -> None:
+        ttl = ttl or self.default_ttl
+        with self._lock:
+            conn = sqlite3.connect(self.db_path)
+            try:
+                conn.execute(
+                    "INSERT OR REPLACE INTO cache (key, value, expires_at) VALUES (?, ?, ?)",
+                    (key, json.dumps(value), time.time() + ttl),
+                )
+                conn.commit()
+            finally:
+                conn.close()
+
+
 class LiveServices:
     def __init__(self, client: httpx.AsyncClient, api_key: str | None, weather_ttl: int, market_ttl: int) -> None:
         self.client = client
@@ -72,8 +134,16 @@ class LiveServices:
         self.weather_ttl = weather_ttl
         self.market_ttl = market_ttl
         self.cache = TTLCache()
+        self.weather_cache = SQLiteTTLCache(default_ttl=float(weather_ttl))
 
     async def weather(self, lat: float, lon: float) -> dict:
+        cache_key = f"weather:{round(lat, 3)}:{round(lon, 3)}"
+
+        # Check SQLite persistent cache first (survives container restarts)
+        cached = self.weather_cache.get(cache_key)
+        if cached is not None:
+            return cached
+
         async def fetch() -> dict:
             params = {
                 "latitude": f"{lat:.4f}",
@@ -112,7 +182,12 @@ class LiveServices:
                 "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             }
 
-        return await self.cache.get_or_fetch(("weather", round(lat, 3), round(lon, 3)), self.weather_ttl, fetch)
+        result = await self.cache.get_or_fetch(cache_key, self.weather_ttl, fetch)
+
+        # Also persist to SQLite so it survives container restarts
+        self.weather_cache.set(cache_key, result, self.weather_ttl)
+
+        return result
 
     async def market_prices(self, district_name: str, commodity_key: str) -> dict:
         if not self.api_key:

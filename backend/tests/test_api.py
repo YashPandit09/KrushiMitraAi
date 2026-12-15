@@ -85,6 +85,47 @@ def test_backtest_is_out_of_sample_series(client):
     assert all(r["actual"] is not None and r["forecast"] is not None for r in rows)
 
 
+def test_error_analysis_worst_misses(client):
+    body = client.get("/api/districts/cuttack/error-analysis").json()
+    assert body["district"] == "cuttack"
+    assert body["lead"] == "Oct"
+    misses = body["worst_misses"]
+    assert len(misses) == 5
+    for m in misses:
+        assert "year" in m
+        assert "actual_t_ha" in m
+        assert "forecast_t_ha" in m
+        assert "error_t_ha" in m
+        assert "error_pct" in m
+        assert "within_80_percent" in m
+    # Should be sorted by absolute error descending
+    errors = [abs(m["error_t_ha"]) for m in misses]
+    assert errors == sorted(errors, reverse=True)
+
+
+def test_error_analysis_for_year(client):
+    # Find a year with backtest data for cuttack
+    rows = client.get("/api/backtest/cuttack", params={"lead": "Oct"}).json()["rows"]
+    year = rows[0]["year"]
+    body = client.get(f"/api/districts/cuttack/error-analysis/{year}").json()
+    assert body["district"] == "cuttack"
+    assert body["year"] == year
+    assert "error_t_ha" in body
+    assert "season_rain_anomaly_pct" in body
+    assert "weather_months" in body
+    assert len(body["weather_months"]) == 6  # Jun-Nov
+
+
+def test_error_analysis_unknown_year(client):
+    r = client.get("/api/districts/cuttack/error-analysis/9999")
+    assert r.status_code == 404
+
+
+def test_error_analysis_unknown_district(client):
+    r = client.get("/api/districts/atlantis/error-analysis/2015")
+    assert r.status_code == 404
+
+
 def test_model_card(client):
     card = client.get("/api/model-card").json()
     assert card["chosen"]["key"] == "online-selection"
