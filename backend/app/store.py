@@ -163,11 +163,7 @@ class DataStore:
         Uses backtest (out-of-sample) data so the forecast was made before harvest.
         """
         rows = self.backtest.get((slug, lead), [])
-        valid = [
-            r
-            for r in rows
-            if r["actual"] is not None and r["forecast"] is not None
-        ]
+        valid = [r for r in rows if r["actual"] is not None and r["forecast"] is not None]
         if not valid:
             return None
 
@@ -187,29 +183,19 @@ class DataStore:
         error_pct = (error / actual * 100.0) if actual else None
 
         within_80 = (
-            target["lo80"] is not None
-            and target["hi80"] is not None
-            and target["lo80"] <= actual <= target["hi80"]
+            target["lo80"] is not None and target["hi80"] is not None and target["lo80"] <= actual <= target["hi80"]
         )
 
         # Weather context: Jun-Nov of the season year
         weather_months = [
-            w
-            for w in self.weather.get(slug, [])
-            if w["year"] == target["year"] and 6 <= w["month"] <= 11
+            w for w in self.weather.get(slug, []) if w["year"] == target["year"] and 6 <= w["month"] <= 11
         ]
         weather_months.sort(key=lambda w: w["month"])
 
         # Season rainfall anomaly vs normal
         season_prcp = sum((w["prcp"] or 0.0) for w in weather_months)
-        season_prcp_normal = sum(
-            (w["prcp_normal"] or 0.0) for w in weather_months
-        )
-        prcp_anom_pct = (
-            (season_prcp / season_prcp_normal - 1.0) * 100.0
-            if season_prcp_normal
-            else None
-        )
+        season_prcp_normal = sum((w["prcp_normal"] or 0.0) for w in weather_months)
+        prcp_anom_pct = (season_prcp / season_prcp_normal - 1.0) * 100.0 if season_prcp_normal else None
 
         # Kharif actual yield context
         kharif_rows = [k for k in self.kharif.get(slug, []) if k["year"] == target["year"]]
@@ -234,11 +220,7 @@ class DataStore:
     def worst_misses(self, slug: str, lead: str = "Oct", limit: int = 5) -> list[dict]:
         """Return the ``limit`` largest absolute misses for a district, from backtest data."""
         rows = self.backtest.get((slug, lead), [])
-        valid = [
-            r
-            for r in rows
-            if r["actual"] is not None and r["forecast"] is not None
-        ]
+        valid = [r for r in rows if r["actual"] is not None and r["forecast"] is not None]
         valid.sort(
             key=lambda r: abs((r["forecast"] or 0.0) - (r["actual"] or 0.0)),
             reverse=True,
@@ -255,9 +237,7 @@ class DataStore:
                     "error_t_ha": round(error, 3),
                     "error_pct": round(error / actual * 100.0, 1) if actual else None,
                     "within_80_percent": (
-                        r["lo80"] is not None
-                        and r["hi80"] is not None
-                        and r["lo80"] <= actual <= r["hi80"]
+                        r["lo80"] is not None and r["hi80"] is not None and r["lo80"] <= actual <= r["hi80"]
                     ),
                     "qc_flag": r["qc_flag"],
                 }
