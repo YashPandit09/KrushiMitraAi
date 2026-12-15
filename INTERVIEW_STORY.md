@@ -1,6 +1,6 @@
 # DhanDrishti — Interview Story & Quick Reference
 
-> **Live App:** https://krushimitra-ai-92y0.onrender.com  
+> **Live App:** https://dhandrishti-app.onrender.com  
 > **Repository:** https://github.com/YashPandit09/DhanDrishti  
 > **Stack:** Python · FastAPI · scikit-learn / LightGBM · React · TypeScript · Vite · Docker · GitHub Actions · Render
 
@@ -60,4 +60,4 @@ Smallholder farmers and agri planners in Odisha rely on district-level rice yiel
 ---
 
 ## Pre-Demo Reminder
-Render's free tier spins down when idle (~50s cold start). Open `https://krushimitra-ai-92y0.onrender.com/api/health` a minute before any interview or live demo so the site loads instantaneously.
+Render's free tier spins down when idle (~50s cold start). Open `https://dhandrishti-app.onrender.com/api/health` a minute before any interview or live demo so the site loads instantaneously.

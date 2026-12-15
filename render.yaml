@@ -1,7 +1,7 @@
 # Render Blueprint - one-click deploy of the Docker image (free plan works).
 services:
   - type: web
-    name: dhandrishti
+    name: dhandrishti-app
     runtime: docker
     plan: free
     healthCheckPath: /api/health
