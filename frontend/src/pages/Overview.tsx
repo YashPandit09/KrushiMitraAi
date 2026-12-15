@@ -183,9 +183,10 @@ export default function Overview() {
 
   return (
     <>
-      <div className="page-head">
-        <div className="eyebrow">
-          Kharif {year} · {status}
+      <div className="page-head hero-card">
+        <div className="eyebrow pill-badge">
+          <span className="pulse-dot" aria-hidden="true" />
+          Kharif {year} · {status} · Weather through {dateLabel(meta.data.weather_through)}
         </div>
         <h1>Kharif rice yield outlook for Odisha&apos;s 30 districts</h1>
         <p>
@@ -301,7 +302,7 @@ export default function Overview() {
 
       <div className="grid-2">
         <Figure
-          title={colorBy === "anomaly" ? "Forecast compared with each district&apos;s trend" : "Forecast yield by district"}
+          title={colorBy === "anomaly" ? "Forecast compared with each district's trend" : "Forecast yield by district"}
           subtitle={`${rows.length || 30} districts shown · Kharif ${year}, issued after the ${lead ? leadName(lead) : ""}. Select a district for details.`}
           table={table}
           busy={map.loading}
@@ -319,11 +320,6 @@ export default function Overview() {
 
         <div className="stack">
           <div className="card" aria-labelledby="state-h">
-            <div className="card-head">
-              <div>
-                <h2 id="state-h">Odisha, area-weighted forecast</h2>
-              </div>
-            </div>
             <div className="hero">
               <span className="hero-label" id="state-h">
                 Odisha, area-weighted forecast
