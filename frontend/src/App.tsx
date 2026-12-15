@@ -11,14 +11,8 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 function Logo() {
   return (
-    <span className="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 32 32">
-        <path
-          fill="currentColor"
-          d="M16 3c-5.5 4.2-8 9-8 14.2C8 23.1 11.6 27 16 27s8-3.9 8-9.8C24 12 21.5 7.2 16 3Zm0 21.5c-.6 0-1-.4-1-1V12.4c0-.6.4-1 1-1s1 .4 1 1v11.1c0 .6-.4 1-1 1Z"
-        />
-        <path fill="currentColor" opacity=".65" d="M5 27.5h22a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z" />
-      </svg>
+    <span className="brand-mark brand-mark-img" aria-hidden="true">
+      <img src="/logo.png" alt="" className="brand-logo-img" />
     </span>
   );
 }

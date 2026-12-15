@@ -137,6 +137,18 @@
 :root[data-theme="dark"] .brand-mark svg {
   color: #062111;
 }
+.brand-mark-img {
+  background: transparent;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+}
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 .brand-sub {
   display: block;
   font-size: 0.7rem;
